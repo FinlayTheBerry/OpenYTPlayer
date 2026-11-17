@@ -1,1360 +1,1472 @@
-<!--# include file="/.header.html" -->
-<main>
+<!DOCTYPE html>
+<html lang="en">
 
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">
+    <title>OpenYTPlayer</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Material Icons - Material Symboles (new) - Rounded - 48px Optical Size - 0 Grade - 600 Weight - Enabled Fill -->
+    <!-- https://fonts.google.com/icons?icon.style=Rounded -->
+    <!--
+    Play: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M305.87-250.09v-465.82q0-18.53 11.87-29.35 11.86-10.83 27.5-10.83 5.24 0 10.72 1.28 5.47 1.29 11.1 4.38l366.51 234.52q8.97 6.13 13.75 14.39 4.77 8.26 4.77 18.52t-4.77 18.52q-4.78 8.26-13.75 14.39L367.06-215.57q-5.63 3.09-11.12 4.09-5.49 1-10.74 1-15.68 0-27.5-10.41-11.83-10.42-11.83-29.2Z"/></svg>
+    Pause: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M627.81-174q-32.84 0-56.22-23.44-23.37-23.43-23.37-56.34v-452.44q0-32.91 23.38-56.34Q594.99-786 627.83-786h55q32.83 0 56.11 23.44 23.28 23.43 23.28 56.34v452.44q0 32.91-23.29 56.34Q715.64-174 682.81-174h-55Zm-350.44 0q-32.84 0-56.21-23.44-23.38-23.43-23.38-56.34v-452.44q0-32.91 23.39-56.34Q244.55-786 277.39-786h55q32.84 0 56.12 23.44 23.27 23.43 23.27 56.34v452.44q0 32.91-23.28 56.34Q365.21-174 332.37-174h-55Z"/></svg>
+    FastForward: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M68.39-288.52v-382.96q0-17.96 11.83-28.78 11.82-10.83 27.78-10.83 6.69 0 12.11 2.07 5.41 2.06 10.54 5.63l276 190.48q8.7 6.13 12.83 14.89 4.13 8.76 4.13 18.02t-4.13 18.02q-4.13 8.76-12.83 14.89l-276 190.48q-5.13 3.57-10.54 5.63-5.42 2.07-12.11 2.07-15.96 0-27.78-10.83-11.83-10.82-11.83-28.78Zm438.09 0v-382.96q0-17.96 11.82-28.78 11.83-10.83 27.79-10.83 6.13 0 11.82 2.07 5.7 2.06 10.83 5.63l275.44 190.48q9.26 6.13 13.39 14.89 4.13 8.76 4.13 18.02t-4.13 18.02q-4.13 8.76-13.39 14.89L568.74-256.61q-5.13 3.57-10.83 5.63-5.69 2.07-11.82 2.07-15.96 0-27.79-10.83-11.82-10.82-11.82-28.78Z"/></svg>
+    FastRewind: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M827.35-256.61 551.91-447.09q-9.26-6.1-13.39-14.88-4.13-8.77-4.13-18.03 0-9.26 4.13-18.03 4.13-8.78 13.39-14.88l275.44-190.48q5.13-3.57 10.41-5.63 5.29-2.07 12.21-2.07 15.99 0 27.81 10.74 11.83 10.75 11.83 28.87v382.96q0 18.13-11.9 28.87-11.9 10.74-27.58 10.74-6.82 0-12.24-2.07-5.41-2.06-10.54-5.63Zm-433.09 0L118.82-447.09q-9.26-6.1-13.39-14.88-4.13-8.77-4.13-18.03 0-9.26 4.13-18.03 4.13-8.78 13.39-14.88l275.44-190.48q5.13-3.57 10.83-5.63 5.69-2.07 11.82-2.07 15.73 0 27.67 10.74 11.94 10.75 11.94 28.87v382.96q0 18.13-11.94 28.87-11.94 10.74-27.67 10.74-6.13 0-11.82-2.07-5.7-2.06-10.83-5.63Z"/></svg>
+    Fullscreen: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M185.09-185.09h99.04q16.64 0 28.41 11.5 11.76 11.51 11.76 28.29t-11.76 28.1q-11.77 11.33-28.41 11.33H145.48q-16.71 0-28.16-11.45t-11.45-28.16v-138.65q0-16.64 11.5-28.41 11.5-11.76 28.28-11.76t28.11 11.76q11.33 11.77 11.33 28.41v99.04Zm589.82 0v-99.04q0-16.64 11.5-28.41 11.51-11.76 28.24-11.76 16.73 0 28.39 11.76 11.66 11.77 11.66 28.41v138.65q0 16.71-11.77 28.16t-28.41 11.45H676.65q-17.49 0-28.94-11.5-11.45-11.5-11.45-28.28t11.45-28.11q11.45-11.33 28.72-11.33h98.48ZM185.09-774.91v98.48q0 17.27-11.5 28.72-11.51 11.45-28.29 11.45t-28.1-11.45q-11.33-11.45-11.33-28.94v-137.87q0-16.64 11.45-28.41t28.16-11.77h138.65q16.64 0 28.41 11.84 11.76 11.83 11.76 28.56 0 16.73-11.76 28.06-11.77 11.33-28.41 11.33h-99.04Zm589.82 0h-98.48q-17.27 0-28.72-11.5-11.45-11.51-11.45-28.24 0-16.73 11.45-28.39t28.94-11.66h137.87q16.64 0 28.41 11.77t11.77 28.41v137.87q0 17.49-11.84 28.94-11.83 11.45-28.56 11.45-16.73 0-28.06-11.45-11.33-11.45-11.33-28.72v-98.48Z"/></svg>
+    ExitFullscreen: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M244.52-244.52h-99.04q-16.71 0-28.16-11.5t-11.45-28.24q0-16.73 11.45-28.39 11.45-11.65 28.16-11.65h138.65q16.64 0 28.41 11.76 11.76 11.77 11.76 28.41v138.65q0 16.71-11.83 28.16t-28.56 11.45q-16.74 0-28.06-11.45-11.33-11.45-11.33-28.16v-99.04Zm471.52 0v99.04q0 16.71-11.5 28.16t-28.56 11.45q-17.07 0-28.39-11.45-11.33-11.45-11.33-28.16v-138.65q0-16.64 11.45-28.41 11.45-11.76 28.94-11.76h137.87q16.64 0 28.41 11.83t11.77 28.56q0 16.74-11.77 28.06-11.77 11.33-28.41 11.33h-98.48ZM244.52-716.04v-98.48q0-16.64 11.5-28.41t28.24-11.77q16.73 0 28.39 11.77 11.65 11.77 11.65 28.41v137.87q0 17.49-11.76 28.94-11.77 11.45-28.41 11.45H145.48q-16.71 0-28.16-11.5t-11.45-28.57q0-17.06 11.45-28.39 11.45-11.32 28.16-11.32h99.04Zm471.52 0h98.48q16.64 0 28.41 11.5t11.77 28.56q0 17.07-11.77 28.39-11.77 11.33-28.41 11.33H676.65q-17.49 0-28.94-11.45-11.45-11.45-11.45-28.94v-137.87q0-16.64 11.5-28.41t28.57-11.77q17.06 0 28.39 11.77 11.32 11.77 11.32 28.41v98.48Z"/></svg>
+    PictureInPicture: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M145.09-145.87q-32.51 0-55.87-23.35-23.35-23.36-23.35-55.87v-509.82q0-32.74 23.35-56.26 23.36-23.53 55.87-23.53h669.82q32.74 0 56.26 23.53 23.53 23.52 23.53 56.26v509.82q0 32.51-23.53 55.87-23.52 23.35-56.26 23.35H145.09Zm0-79.22h669.82v-509.82H145.09v509.82Zm0 0v-509.82 509.82Zm335.43-212.82H736.3q16.71 0 28.16-11.45 11.45-11.46 11.45-28.16V-655.3q0-16.71-11.45-28.16t-28.16-11.45H480.52q-16.7 0-28.16 11.45-11.45 11.45-11.45 28.16v177.78q0 16.7 11.45 28.16 11.46 11.45 28.16 11.45Zm20.39-60v-137h215v137h-215Z"/></svg>
+    Speed: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M473.32-303.5Q516.43-305 537-336l171.65-265.87q9.83-14.39-1.78-26t-26-1.78L418-456q-30 20.57-32 64.17-2 43.61 21.11 66.72 23.1 23.11 66.21 21.61ZM478-813.7q42.76 0 90.85 11.43 48.09 11.42 95.5 36.75 14.95 7.56 15 23.26.04 15.7-9.65 30.29-9.7 14.58-21.35 18.06-11.65 3.48-27.61-2.52-37.04-19.74-75.49-28.61-38.44-8.87-67.25-8.87-137.66 0-235.28 98.67-97.63 98.67-97.63 239.03 0 45.21 11.93 88.95 11.94 43.74 34.37 82.17h572.13q22.09-36 34.24-81.45Q809.91-352 809.91-398q0-31.28-7.87-67.71-7.87-36.42-26.61-70.59-7-15.53-3.8-32.76 3.2-17.24 17.48-26.64 14.14-9.56 30.77-5 16.64 4.57 23.21 20.53 21.94 44.26 33.56 88.56 11.61 44.31 13.05 87.38 1.43 61.36-13 116.5t-42.26 102.08q-14.83 26.39-31.1 33.09-16.28 6.69-40.34 6.69H192q-20.96 0-40.85-10.48t-29.59-29.3Q95-234.22 80.43-286.19q-14.56-51.97-14.56-109.85 0-85.79 32.39-161.49 32.39-75.71 88.43-132.57 56.03-56.87 131.44-90.23Q393.53-813.7 478-813.7Zm-1.09 337.79Z"/></svg>
+    Loop: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="m250.13-198.13 52 52q11.26 11.26 11.04 26.37-.21 15.11-10.97 26.51-10.85 11.41-26.42 11.76-15.56.36-26.82-10.9L133.65-207.7q-6.39-6.01-9.39-13.18-3-7.17-3-15.01 0-7.85 3-14.88 3-7.04 9.39-13.06l115.31-115.3q11.29-11.26 27.16-10.76 15.88.5 26.53 11.76 10.56 11.26 10.65 26.65.09 15.39-11.17 26.09l-52 52h449.3v-122.65q0-15.51 10.99-26.43t26.59-10.92q15.6 0 26.64 10.92 11.05 10.92 11.05 26.43v118.13q0 33.49-23.15 56.63-23.15 23.15-56.64 23.15H250.13Zm460.3-484.52h-449.3V-560q0 15.51-11.1 26.43t-26.87 10.92q-15.77 0-26.53-10.92-10.76-10.92-10.76-26.43v-118.13q0-33.49 22.98-56.64 22.98-23.14 56.24-23.14h445.34l-52-52q-11.82-10.7-11.6-26.09.21-15.39 11.31-26.77 11.24-11.38 26.72-11.76 15.49-.38 26.75 10.88l115.3 115.3q6.13 6.22 9.26 13.63 3.13 7.4 3.13 14.9 0 7.49-3.13 14.77-3.13 7.27-9.26 13.4l-115.3 115.3q-11.89 11.26-27.43 10.79-15.54-.48-26.52-11.76-10.87-11.29-10.96-26.68-.09-15.39 11.73-26.65l52-52Z"/></svg>
+    LoopOne: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M462.04-547.61h-25.78q-11.6 0-19.5-8.19-7.89-8.2-7.89-20.26 0-12.07 8.18-19.7 8.17-7.63 20.21-7.63h40.39q16.64 0 28.41 11.45t11.77 28.16v178.35q0 11.6-7.63 19.21-7.63 7.61-19.7 7.61t-20.26-8.17q-8.2-8.18-8.2-20.22v-160.61ZM250.13-198.13l52 52q11.26 11.26 11.04 26.37-.21 15.11-10.97 26.51-10.85 11.41-26.42 11.76-15.56.36-26.82-10.9L133.65-207.7q-6.39-6.01-9.39-13.18-3-7.17-3-15.01 0-7.85 3-14.88 3-7.04 9.39-13.06l115.31-115.3q11.29-11.26 27.16-10.76 15.88.5 26.53 11.76 10.56 11.26 10.65 26.65.09 15.39-11.17 26.09l-52 52h449.3v-122.65q0-15.51 10.99-26.43t26.59-10.92q15.6 0 26.64 10.92 11.05 10.92 11.05 26.43v118.13q0 33.49-23.15 56.63-23.15 23.15-56.64 23.15H250.13Zm460.3-484.52h-449.3V-560q0 15.51-11.1 26.43t-26.87 10.92q-15.77 0-26.53-10.92-10.76-10.92-10.76-26.43v-118.13q0-33.49 22.98-56.64 22.98-23.14 56.24-23.14h445.34l-52-52q-11.82-10.7-11.6-26.09.21-15.39 11.31-26.77 11.24-11.38 26.72-11.76 15.49-.38 26.75 10.88l115.3 115.3q6.13 6.22 9.26 13.63 3.13 7.4 3.13 14.9 0 7.49-3.13 14.77-3.13 7.27-9.26 13.4l-115.3 115.3q-11.89 11.26-27.43 10.79-15.54-.48-26.52-11.76-10.87-11.29-10.96-26.68-.09-15.39 11.73-26.65l52-52Z"/></svg>
+    VolumeMax: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M791.3-481q0-92.87-52.21-167.59-52.22-74.71-136.65-109.84-13.14-5-18.14-17.14-5-12.13 1.14-24.82 5.56-13.13 18.91-18.2 13.35-5.06 27.48.5 102.13 42.7 163.91 133.83 61.78 91.13 61.78 203.26t-61.78 203.26q-61.78 91.13-163.91 133.83-14.13 5.56-27.48.5-13.35-5.07-18.91-18.2-6.14-12.69-1.14-24.82 5-12.14 18.14-17.7 84.43-34.57 136.65-109.28Q791.3-388.13 791.3-481ZM270.96-345.87H142.65q-17.52 0-28.85-11.33-11.32-11.32-11.32-28.28v-189.04q0-16.96 11.32-28.57 11.33-11.61 28.85-11.61h128.31l152.39-151.82q18.52-19.09 43.24-9.05 24.71 10.05 24.71 36.27v518.04q0 26.78-24.71 36.83-24.72 10.04-43.24-9.05L270.96-345.87ZM677.52-480q0 52.57-26.85 95.41-26.84 42.85-75.54 65.98-9.13 4.57-16.48-1-7.35-5.56-7.35-15.26v-291.26q0-9.7 7.35-14.98 7.35-5.28 16.48-.72 48.7 23.13 75.54 66.7 26.85 43.56 26.85 95.13Z"/></svg>
+    VolumeMedium: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M350.96-345.87H222.65q-17.52 0-28.85-11.33-11.32-11.32-11.32-28.28v-189.04q0-16.96 11.32-28.57 11.33-11.61 28.85-11.61h128.31l152.39-151.82q18.52-19.09 43.24-9.05 24.71 10.05 24.71 36.27v518.04q0 26.78-24.71 36.83-24.72 10.04-43.24-9.05L350.96-345.87ZM757.52-480q0 52.57-26.85 95.41-26.84 42.85-75.54 65.98-9.13 4.57-16.48-1-7.35-5.56-7.35-15.26v-291.26q0-9.7 7.35-14.98 7.35-5.28 16.48-.72 48.7 23.13 75.54 66.7 26.85 43.56 26.85 95.13Z"/></svg>
+    VolumeMin: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M434.35-345.87H305.48q-16.96 0-28.28-11.33-11.33-11.32-11.33-28.28v-189.04q0-16.96 11.33-28.57 11.32-11.61 28.28-11.61h128.87l152.39-152.39q19.09-18.52 43.52-8.48 24.44 10.05 24.44 36.27v518.04q0 26.78-24.44 36.83-24.43 10.04-43.52-9.05L434.35-345.87Z"/></svg>
+    Mute: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M684.39-176.13q-14.74 10.3-30.69 18.89-15.96 8.59-33.13 15.46-13.13 6.13-26.48.28t-18.35-19.54q-4.44-10.44-.35-21.16 4.09-10.71 13.83-16.84 13.3-4.44 25.11-10.59 11.8-6.15 23.1-15.02L483.74-380.04v158.78q0 26.78-24.44 36.83-24.43 10.04-43.52-9.05L263.96-345.87H135.09q-16.96 0-28.29-11.33-11.32-11.32-11.32-28.28v-189.04q0-16.96 11.32-28.57 11.33-11.61 28.29-11.61h116.95L57.56-811.44q-10.13-10.13-9.63-23.47.5-13.35 10.63-23.48 10.14-10.13 23.77-10.13 13.63 0 23.76 10.13l735.69 744.17q10.13 10.13 10.13 23.48t-10.13 23.48q-10.13 10.7-24.26 10.7t-24.26-10.7L684.39-176.13ZM784.3-481q0-92.43-52.21-167.37-52.22-74.93-136.65-110.06-13.14-5-18.14-17.14-5-12.13 1.14-24.82 5.56-13.13 18.91-18.2 13.35-5.06 27.48.5 101.56 42.13 163.63 133.05 62.06 90.91 62.06 204.04 0 38-7.5 74.43-7.5 36.44-22.93 70.87-8.57 18.7-21.2 22.77-12.63 4.06-24.76-1.22-12.13-5.28-18.48-15.92-6.35-10.63-.35-23.32 14.44-28.87 21.44-61.31 7-32.43 7.56-66.3ZM589.57-631.39q38.56 25.82 59.76 65.19 21.19 39.37 21.19 86.2 0 6.3-.28 12.74-.28 6.43-1.15 12.74-1.44 12.82-13.83 16.67-12.39 3.85-22.65-6.98L575-502.43q-6.13-6.14-8.7-13.11-2.56-6.98-2.56-14.68v-85.91q0-10.7 8.35-15.76 8.35-5.07 17.48.5Zm-210.14-70q-6.13-6.13-6.13-14.39 0-8.26 6.13-14.4l36.35-36.34q19.09-19.09 43.52-9.05 24.44 10.05 24.44 36.27v94.91q0 13.39-12.61 18.02-12.61 4.63-21.87-4.63l-69.83-70.39Z"/></svg>
+    Link: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M280-265.87q-89.22 0-151.67-62.46Q65.87-390.78 65.87-480q0-89.22 62.46-151.96Q190.78-694.7 280-694.7h124.17q16.71 0 28.16 11.79 11.45 11.78 11.45 28.56t-11.45 28.11q-11.45 11.33-28.16 11.33H280q-56.64 0-95.78 39.07-39.13 39.07-39.13 95.6 0 56.54 39.13 95.85 39.14 39.3 95.78 39.3h124.17q16.71 0 28.16 11.5 11.45 11.51 11.45 28.29t-11.45 28.1q-11.45 11.33-28.16 11.33H280Zm68.78-180.74q-13.88 0-23.63-9.52-9.76-9.53-9.76-24.05 0-14.52 9.47-23.86 9.48-9.35 23.92-9.35h262.44q13.88 0 23.63 9.52 9.76 9.53 9.76 24.05 0 14.52-9.47 23.86-9.48 9.35-23.92 9.35H348.78Zm207.61 180.74q-17.27 0-28.72-11.5t-11.45-28.28q0-16.78 11.45-28.11 11.45-11.33 28.72-11.33H680q56.64 0 95.78-39.07 39.13-39.07 39.13-95.6 0-56.54-39.13-95.85-39.14-39.3-95.78-39.3H556.39q-17.27 0-28.72-11.5-11.45-11.51-11.45-28.29t11.45-28.39q11.45-11.61 28.72-11.61H680q89.22 0 151.96 62.74Q894.7-569.22 894.7-480t-62.74 151.67Q769.22-265.87 680-265.87H556.39Z"/></svg>
+    SaveVideoFrame: <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#e3e3e3"><path d="M831.61-580.6q-10.48-10.61-10.48-26.18v-134.35H686.22q-15.79 0-26.01-10.65Q650-762.44 650-777.98t10.6-26.13q10.61-10.59 26.18-10.59h128.13q32.74 0 56.26 23.53 23.53 23.52 23.53 56.26v128.69q0 15.79-10.77 26.01Q873.17-570 857.63-570q-15.54 0-26.02-10.6ZM102.2-570q-15.37 0-25.85-10.6-10.48-10.61-10.48-26.18v-128.13q0-32.74 23.35-56.26 23.36-23.53 55.87-23.53h128.69q15.79 0 26.01 10.77Q310-793.17 310-777.63q0 15.54-10.21 26.02-10.22 10.48-26.01 10.48H138.87v134.91q0 15.79-10.54 26.01Q117.78-570 102.2-570Zm42.89 424.13q-32.51 0-55.87-23.35-23.35-23.36-23.35-55.87v-128.69q0-15.79 10.65-26.01Q87.18-390 102.55-390q15.37 0 25.85 10.21 10.47 10.22 10.47 26.01v134.91h134.91q15.79 0 26.01 10.65Q310-197.57 310-182.2t-10.21 25.85q-10.22 10.48-26.01 10.48H145.09Zm234.52-193.96v-280.34q0-11.05 10.04-16.57 10.05-5.52 20.87.61l218.91 138.61q9.27 5.83 9.27 17.37 0 11.54-9.27 17.11L410.52-323.87q-10.82 6.13-20.87.61-10.04-5.52-10.04-16.57ZM656.7.57q-12.75 0-21.38-8.68-8.62-8.68-8.62-21.5t8.62-21.32q8.63-8.5 21.38-8.5h260q12.18 0 21.09 8.67 8.91 8.68 8.91 21.5 0 12.83-8.91 21.33-8.91 8.5-21.09 8.5h-260Zm98-238.4v-169q0-12.18 8.56-21.09t21.22-8.91q12.65 0 21.43 8.91 8.79 8.91 8.79 21.09v169l64-63q9-8 20.71-8.5 11.72-.5 21.29 8.5 9 9.57 9 21.36 0 11.78-9 20.64L798.09-137.22q-6.03 6.13-14.62 6.13-8.6 0-14.17-6.13L648.7-258.83q-8.52-8.85-9.05-20.74-.52-11.89 9.05-21.26 8.86-9 20.64-8.5 11.79.5 21.36 8.5l64 63Z"/></svg>
+    -->
+    <script src="./hls.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100dvh;
+        }
 
-<style>
-    #navbar-spacer { display: none !important; }
+        #navbar-spacer {
+            display: none !important;
+        }
 
-    :root {
-        --yt-red: #f00;
-        --control-bg: rgba(0, 0, 0, 0.6);
-    }
+        :root {
+            --yt-red: #ff0000;
+            --control-bg: rgba(0, 0, 0, 0.6);
+        }
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-    main {
-        margin: 0;
-        padding: 0;
-        position: static;
-        width: 100vw;
-        height: 100svh;
-        font-family: "Roboto", "Arial", sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        flex-direction: column;
-    }
+        main {
+            margin: 0;
+            padding: 0;
+            position: static;
+            width: 100vw;
+            height: 100svh;
+            font-family: "Roboto", "Arial", sans-serif;
+        }
 
-    /* Video Container */
-    .video-container {
-        color: #FFFFFF;
-        position: relative;
-        width: 100%;
-        max-width: 850px;
-        aspect-ratio: 16 / 9;
-        background-color: #000;
-        overflow: hidden;
-        user-select: none;
-        -webkit-user-select: none;
-        touch-action: none;
-    }
+        /* Video Container */
+        .video-container {
+            color: #FFFFFF;
+            background-color: #000000;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
 
-    .video-container:fullscreen {
-        max-width: none;
-        width: 100%;
-        height: 100%;
-    }
+        .video-container:fullscreen {
+            max-width: none;
+            width: 100%;
+            height: 100%;
+        }
 
-    video {
-        width: 100%;
-        height: 100%;
-        display: block;
-        object-fit: contain;
-    }
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
 
-    /* Overlay Popups */
-    .status-overlay {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.9);
-        background: rgba(0, 0, 0, 0.7);
-        padding: 15px 25px;
-        border-radius: 5px;
-        font-size: 18px;
-        font-weight: 500;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.2s, transform 0.2s;
-        z-index: 12;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
+        /* Overlay Popups */
+        .status-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 500;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .status-overlay.show {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
+        .status-overlay.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
 
-    /* Center Play/Pause Overlay Button (Mobile Only) */
-    .mobile-center-play {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: rgba(0, 0, 0, 0.5);
-        border: none;
-        color: #fff;
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 11;
-        cursor: pointer;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-    }
+        /* Center Play/Pause Overlay Button (Mobile Only) */
+        .mobile-center-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: #ffffff;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 11;
+            cursor: pointer;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
 
-    .mobile-mode .mobile-center-play {
-        display: flex;
-    }
+        .mobile-mode .mobile-center-play {
+            display: flex;
+        }
 
-    .video-container.show-controls .mobile-center-play {
-        opacity: 1;
-        pointer-events: auto;
-    }
+        .video-container.show-controls .mobile-center-play {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
-    .mobile-center-play .material-icons {
-        font-size: 40px;
-    }
+        .mobile-center-play .material-icons {
+            font-size: 40px;
+        }
 
-    /* Touch Double-Tap Ripple Effect Targets */
-    .touch-ripple-side {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 50%;
-        z-index: 4;
-        pointer-events: none;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
-        opacity: 0;
-        transition: opacity 0.3s;
-    }
+        /* Touch Double-Tap Ripple Effect Targets */
+        .touch-ripple-side {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 4;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
 
-    #rippleLeft {
-        left: 0;
-    }
+        #rippleLeft {
+            left: 0;
+        }
 
-    #rippleRight {
-        right: 0;
-    }
+        #rippleRight {
+            right: 0;
+        }
 
-    /* Controls Panel */
-    .video-controls-wrapper {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3), transparent);
-        padding: 0 12px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-        z-index: 10;
-        cursor: default;
-    }
+        /* Controls Panel */
+        .video-controls-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3), transparent);
+            padding: 0 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 10;
+            cursor: default;
+        }
 
-    .video-container:not(.show-controls):not(.mobile-mode) {
-        cursor: none;
-    }
+        .video-container:not(.show-controls):not(.mobile-mode) {
+            cursor: none;
+        }
 
-    .video-container.show-controls .video-controls-wrapper {
-        opacity: 1;
-        pointer-events: auto;
-    }
+        .video-container.show-controls .video-controls-wrapper {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
-    /* Progress Bar */
-    .timeline-container {
-        height: 4px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        position: relative;
-        border-top: 10px solid transparent;
-        border-bottom: 10px solid transparent;
-        background-clip: padding-box;
-    }
+        /* Progress Bar */
+        .timeline-container {
+            height: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            background-clip: padding-box;
+        }
 
-    .timeline-container:hover {
-        height: 6px;
-    }
+        .timeline-container:hover {
+            height: 6px;
+        }
 
-    .timeline-bg {
-        background: rgba(255, 255, 255, 0.4);
-        width: 100%;
-        height: 100%;
-        position: relative;
-        border-radius: 2px;
-        min-height: 3.5px;
-    }
+        .timeline-bg {
+            background: rgba(255, 255, 255, 0.4);
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 2px;
+            min-height: 3.5px;
+        }
 
-    .timeline-progress {
-        background: var(--yt-red);
-        height: 100%;
-        width: 0%;
-        position: absolute;
-        left: 0;
-        top: 0;
-        border-radius: 2px;
-    }
+        .timeline-progress {
+            background: var(--yt-red);
+            height: 100%;
+            width: 0%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            border-radius: 2px;
+        }
 
-    .timeline-handle {
-        position: absolute;
-        height: 12px;
-        width: 12px;
-        background: var(--yt-red);
-        border-radius: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%) scale(0);
-        transition: transform 0.1s;
-    }
+        .timeline-handle {
+            position: absolute;
+            height: 12px;
+            width: 12px;
+            background: var(--yt-red);
+            border-radius: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.1s;
+        }
 
-    .timeline-container:hover .timeline-handle {
-        transform: translate(-50%, -50%) scale(1);
-    }
+        .timeline-container:hover .timeline-handle {
+            transform: translate(-50%, -50%) scale(1);
+        }
 
-    /* Control Buttons Layout */
-    .controls-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-bottom: 8px;
-    }
+        /* Control Buttons Layout */
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+        }
 
-    .controls-left,
-    .controls-right {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
+        .controls-left,
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    .control-btn {
-        background: none;
-        border: none;
-        color: #fff;
-        padding: 5px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0.9;
-        transition: opacity 0.1s;
-    }
+        .control-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            padding: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+            transition: opacity 0.1s;
+        }
 
-    .control-btn:hover {
-        opacity: 1;
-    }
+        .control-btn:hover {
+            opacity: 1;
+        }
 
-    .control-btn .material-icons {
-        font-size: 26px;
-    }
+        .control-btn .material-icons {
+            font-size: 26px;
+        }
 
-    /* Volume Panel Container */
-    .volume-container {
-        display: flex;
-        align-items: center;
-    }
+        /* Volume Panel Container */
+        .volume-container {
+            display: flex;
+            align-items: center;
+        }
 
-    .volume-slider-wrapper {
-        width: 0;
-        overflow: hidden;
-        transition: width 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-        display: flex;
-        align-items: center;
-        height: 36px;
-    }
+        .volume-slider-wrapper {
+            width: 0;
+            overflow: hidden;
+            transition: width 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            height: 36px;
+        }
 
-    .volume-container.expanded .volume-slider-wrapper {
-        width: 60px;
-        margin-right: 8px;
-    }
+        .volume-container.expanded .volume-slider-wrapper {
+            width: 60px;
+            margin-right: 8px;
+        }
 
-    .volume-slider {
-        width: 60px;
-        height: 36px;
-        -webkit-appearance: none;
-        appearance: none;
-        background: transparent;
-        outline: none;
-        cursor: pointer;
-        margin: 0;
-    }
+        .volume-slider {
+            width: 60px;
+            height: 36px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            margin: 0;
+        }
 
-    .volume-slider::-webkit-slider-runnable-track {
-        width: 100%;
-        height: 3px;
-        background: var(--track-bg, rgba(255, 255, 255, 0.3));
-        border-radius: 2px;
-    }
+        .volume-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 3px;
+            background: var(--track-bg, rgba(255, 255, 255, 0.3));
+            border-radius: 2px;
+        }
 
-    .volume-slider::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        height: 12px;
-        width: 12px;
-        border-radius: 50%;
-        background: #fff;
-        margin-top: -4.5px;
-    }
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #ffffff;
+            margin-top: -4.5px;
+        }
 
-    .volume-slider::-moz-range-track {
-        width: 100%;
-        height: 3px;
-        background: var(--track-bg, rgba(255, 255, 255, 0.3));
-        border-radius: 2px;
-    }
+        .volume-slider::-moz-range-track {
+            width: 100%;
+            height: 3px;
+            background: var(--track-bg, rgba(255, 255, 255, 0.3));
+            border-radius: 2px;
+        }
 
-    .volume-slider::-moz-range-thumb {
-        height: 12px;
-        width: 12px;
-        border: none;
-        border-radius: 50%;
-        background: #fff;
-    }
+        .volume-slider::-moz-range-thumb {
+            height: 12px;
+            width: 12px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+        }
 
-    /* Time Display */
-    .time-display {
-        font-size: 13px;
-        margin-left: 8px;
-        cursor: pointer;
-        user-select: none;
-    }
+        /* Time Display */
+        .time-display {
+            font-size: 13px;
+            margin-left: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
 
-    /* Speed Options Panel */
-    .speed-panel-wrapper {
-        position: relative;
-    }
+        /* Speed Options Panel */
+        .speed-panel-wrapper {
+            position: relative;
+        }
 
-    .speed-menu {
-        position: absolute;
-        bottom: 45px;
-        right: 0;
-        background: rgba(28, 28, 28, 0.95);
-        border-radius: 4px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        display: none;
-        flex-direction: column;
-        padding: 6px 0;
-        width: 90px;
-        z-index: 20;
-    }
+        .speed-menu {
+            position: absolute;
+            bottom: 45px;
+            right: 0;
+            background: rgba(28, 28, 28, 0.95);
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            padding: 6px 0;
+            width: 90px;
+            z-index: 20;
+        }
 
-    .speed-menu.show {
-        display: flex;
-    }
+        .speed-menu.show {
+            display: flex;
+        }
 
-    .speed-option {
-        padding: 6px 12px;
-        font-size: 13px;
-        text-align: left;
-        cursor: pointer;
-        transition: background 0.1s;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
+        .speed-option {
+            padding: 6px 12px;
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
 
-    .speed-option:hover {
-        background: rgba(255, 255, 255, 0.1);
-    }
+        .speed-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
 
-    .speed-option .check-mark {
-        font-size: 16px;
-        width: 16px;
-        visibility: hidden;
-    }
+        .speed-option .check-mark {
+            font-size: 16px;
+            width: 16px;
+            visibility: hidden;
+        }
 
-    .speed-option.active {
-        font-weight: bold;
-    }
+        .speed-option.active {
+            font-weight: bold;
+        }
 
-    .speed-option.active .check-mark {
-        visibility: visible;
-        color: #fff;
-    }
+        .speed-option.active .check-mark {
+            visibility: visible;
+            color: #ffffff;
+        }
 
-    /* Custom Context Menu styling */
-    .custom-context-menu {
-        position: fixed;
-        background: rgba(21, 21, 21, 0.75);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-        min-width: 210px;
-        padding: 8px 0;
-        z-index: 100;
-        display: none;
-        flex-direction: column;
-        font-size: 13px;
-        color: #eeeeee;
-        overflow: hidden;
-    }
+        /* Custom Context Menu styling */
+        .custom-context-menu {
+            position: fixed;
+            background: rgba(21, 21, 21, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            min-width: 210px;
+            padding: 8px 0;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            font-size: 13px;
+            color: #eeeeee;
+            overflow: hidden;
+        }
 
-    .context-menu-item {
-        padding: 10px 16px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        transition: background 0.1s;
-        user-select: none;
-    }
+        .context-menu-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.1s;
+            user-select: none;
+        }
 
-    .context-menu-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
-    }
+        .context-menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
 
-    .is-hidden {
-        display: none !important;
-    }
+        .is-hidden {
+            display: none !important;
+        }
 
-    .btn-active {
-        color: var(--yt-red);
-    }
+        .btn-active {
+            color: var(--yt-red);
+        }
 
-    #backToEpisodesLink:hover,
-    #browserPlayerLink:hover {
-        color: #fff !important;
-    }
+        #backToEpisodesLink:hover,
+        #browserPlayerLink:hover {
+            color: #ffffff !important;
+        }
 
-    /* ==========================================================================
+        /* ==========================================================================
        Mobile Specific UI Overrides (Triggered when .mobile-mode is attached)
        ========================================================================== */
-    .mobile-mode .control-btn .material-icons {
-        font-size: 32px;
-    }
+        .mobile-mode .control-btn .material-icons {
+            font-size: 32px;
+        }
 
-    .mobile-mode .timeline-container {
-        height: 6px;
-    }
+        .mobile-mode .timeline-container {
+            height: 6px;
+        }
 
-    .mobile-mode .timeline-handle {
-        transform: translate(-50%, -50%) scale(1);
-    }
+        .mobile-mode .timeline-handle {
+            transform: translate(-50%, -50%) scale(1);
+        }
 
-    .mobile-mode .volume-slider-wrapper {
-        display: none !important;
-    }
+        .mobile-mode .volume-slider-wrapper {
+            display: none !important;
+        }
 
-    .mobile-mode #playPauseBtn {
-        display: none !important;
-    }
+        .mobile-mode #playPauseBtn {
+            display: none !important;
+        }
 
-    #previewContainer {
-        position: absolute;
-        bottom: 46px;
-        transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.85);
-        border: 1.5px solid rgba(255, 255, 255, 0.4);
-        border-radius: 4px;
-        padding: 0.5%;
-        /* Fluid scaling padding */
-        pointer-events: none;
-        z-index: 30;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        #previewContainer {
+            position: fixed;
+            bottom: 46px;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            padding: 0.5%;
+            /* Fluid scaling padding */
+            pointer-events: none;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 
-        /* Dynamically scale the width to be 30% of the player's width */
-        width: 30%;
-        /* Set safety guardrails so it doesn't get unreadably small or comically massive */
-        min-width: 100px;
-        max-width: 300px;
-    }
+            /* Dynamically scale the width to be 30% of the player's width */
+            width: 20%;
+            /* Set safety guardrails so it doesn't get unreadably small or comically massive */
+            min-width: 100px;
+            max-width: 300px;
+        }
 
-    #previewThumbnail {
-        width: 100%;
-        /* Maintain a perfect 16:9 window regardless of current fluid width */
-        aspect-ratio: 16 / 9;
-        background-repeat: no-repeat;
-        /* Crucial: Scales the 10x10 matrix sheet to be exactly 1000% of the thumbnail container size */
-        background-size: 1000% 1000%;
-        background-color: #000;
-        border-radius: 2px;
-    }
+        #previewThumbnail {
+            width: 100%;
+            /* Maintain a perfect 16:9 window regardless of current fluid width */
+            aspect-ratio: 16 / 9;
+            background-repeat: no-repeat;
+            /* Crucial: Scales the 16x16 matrix sheet to be exactly 1600% of the thumbnail container size */
+            background-size: 1600% 1600%;
+            background-color: #000000;
+            border-radius: 2px;
+        }
 
-    #previewTime {
-        font-size: 12px;
-        color: #fff;
-        margin-top: 3px;
-        font-weight: 500;
-        text-shadow: 0 1px 2px #000;
-    }
-</style>
+        #previewTime {
+            font-size: 12px;
+            color: #ffffff;
+            margin-top: 3px;
+            font-weight: 500;
+            text-shadow: 0 1px 2px #000000;
+        }
+    </style>
 
-<div class="video-container" id="videoContainer">
-<div id="macOS-pixel" style="
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const video = document.getElementById("mainVideo");
+            const urlParams = new URLSearchParams(window.location.search);
+            fetch(urlParams.get('m')).then(response => { response.json().then(metadata => { video.src = metadata.src; }); });
+
+            const videoContainer = document.getElementById("videoContainer");
+            const playPauseBtn = document.getElementById("playPauseBtn");
+            const mobileCenterPlayBtn = document.getElementById("mobileCenterPlayBtn");
+            const muteBtn = document.getElementById("muteBtn");
+            const volumeSlider = document.getElementById("volumeSlider");
+            const volumeWrapper = document.getElementById("volumeContainer");
+            const controlsWrapper = document.getElementById("controlsWrapper");
+            const timeDisplay = document.getElementById("timeDisplay");
+            const pipBtn = document.getElementById("pipBtn");
+            const loopBtn = document.getElementById("loopBtn");
+            const speedMenuBtn = document.getElementById("speedMenuBtn");
+            const speedMenu = document.getElementById("speedMenu");
+            const fullscreenBtn = document.getElementById("fullscreenBtn");
+            const controlsRow = document.getElementById("controlsRow");
+
+            const timelineContainer = document.getElementById("timelineContainer");
+            const timelineProgress = document.getElementById("timelineProgress");
+            const timelineHandle = document.getElementById("timelineHandle");
+
+            const statusOverlay = document.getElementById("statusOverlay");
+            const rippleLeft = document.getElementById("rippleLeft");
+            const rippleRight = document.getElementById("rippleRight");
+
+            // Context menu DOM hooks
+            const contextMenu = document.getElementById("customContextMenu");
+            const ctxLoop = document.getElementById("ctxLoop");
+            const ctxResetSpeed = document.getElementById("ctxResetSpeed");
+            const ctxCopyUrl = document.getElementById("ctxCopyUrl");
+            const ctxSaveFrame = document.getElementById("ctxSaveFrame");
+            const ctxMute = document.getElementById("ctxMute");
+            const ctxFullscreen = document.getElementById("ctxFullscreen");
+
+            // --- Hover Scrub Preview Engine ---
+            const previewContainer = document.getElementById("previewContainer");
+            const previewThumbnail = document.getElementById("previewThumbnail");
+            const previewTime = document.getElementById("previewTime");
+
+            // Feature and browser checking
+            const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
+            if (isFirefox) {
+                pipBtn.classList.add("is-hidden");
+            }
+
+            // --- Client Environment Profiler (Mobile Context Engine) ---
+            const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const hasTouchCapability = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            let isMobileMode = isMobileUA && hasTouchCapability;
+            let modeUrlParam = (new URLSearchParams(window.location.search)).get("mode");
+            if (modeUrlParam == "mobile") {
+                isMobileMode = true;
+            } else if (modeUrlParam == "desktop") {
+                isMobileMode = false;
+            }
+
+            if (isMobileMode) {
+                videoContainer.classList.add("mobile-mode");
+                console.log("Mobile Mode");
+            } else {
+                console.log("Desktop Mode");
+            }
+
+            let isScrubImageLoaded = false;
+
+            // Generate .scrub.jpg URL based on the incoming video source 
+            let scrubImageUrl = "";
+            if (video.src) {
+                const baseVideoUrl = video.src.split('?')[0];
+                const lastDotIndex = baseVideoUrl.lastIndexOf('.');
+                if (lastDotIndex !== -1) {
+                    scrubImageUrl = baseVideoUrl.substring(0, lastDotIndex) + ".scrub.jpg";
+                    previewThumbnail.style.backgroundImage = `url('${scrubImageUrl}')`;
+
+                    // Force immediate high-priority network prefetch
+                    const preloadLink = document.createElement("link");
+                    preloadLink.rel = "preload";
+                    preloadLink.as = "image";
+                    preloadLink.href = scrubImageUrl;
+                    preloadLink.onload = () => { isScrubImageLoaded = true; };
+                    document.head.appendChild(preloadLink);
+                }
+            }
+
+            function updatePreview(e) {
+                if (!video.duration || !scrubImageUrl || isMobileMode || !isScrubImageLoaded) return;
+
+                const rect = timelineContainer.getBoundingClientRect();
+                const previewY = rect.top - 5;
+                const pos = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+
+                previewContainer.style.left = `${e.clientX}px`;
+                previewContainer.style.bottom = `calc(100vh - ${previewY}px)`;
+                previewContainer.classList.remove("is-hidden");
+
+                // Calculate total layout frame index (0 to 256)
+                const totalFrames = 256;
+                let frameIndex = Math.floor(pos * (totalFrames - 1));
+                frameIndex = Math.min(totalFrames - 1, Math.max(0, frameIndex));
+
+                // Determine row and column offsets inside the 10x10 sheet matrix
+                const cols = 16;
+                const rows = 16;
+                const frameWidth = 256;
+                const frameHeight = 144;
+                const col = frameIndex % cols;
+                const row = Math.floor(frameIndex / cols);
+
+                console.log(`${col}x${row}`);
+
+                const xPercent = (col / (cols - 1)) * 100;
+                const yPercent = (row / (rows - 1)) * 100;
+                previewThumbnail.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+
+                // Sync text preview timestamp
+                const targetTime = pos * video.duration;
+                previewTime.innerText = formatTime(targetTime);
+            }
+
+            // Attach listeners to timeline container track
+            timelineContainer.addEventListener("mousemove", updatePreview);
+            timelineContainer.addEventListener("mouseenter", () => {
+                if (!isMobileMode && scrubImageUrl && isScrubImageLoaded) previewContainer.classList.remove("is-hidden");
+            });
+            timelineContainer.addEventListener("mouseleave", () => {
+                previewContainer.classList.add("is-hidden");
+            });
+
+            // Dismiss Context Menu
+            window.addEventListener("blur", () => {
+                contextMenu.style.display = "none";
+                speedMenu.classList.remove("show");
+                if (isMobileMode) {
+                    longPressDetected = false;
+                    if (is2xSpeedActive) {
+                        is2xSpeedActive = false;
+                        video.playbackRate = pre2xSpeedSetting;
+                    }
+                }
+            });
+
+            // Set time to t if url parameter supplied
+            let time = (new URLSearchParams(window.location.search)).get("t");
+            if (time) {
+                time = parseFloat(time);
+                if (!isNaN(time)) {
+                    if (video.readyState >= 1) {
+                        video.currentTime = time;
+                    } else {
+                        video.addEventListener("loadedmetadata", () => {
+                            video.currentTime = time;
+                        });
+                    }
+                }
+            }
+
+            // Attempt Autoplay
+            async function attemptAutoplay() {
+                try {
+                    await video.play();
+                } catch (error) {
+                }
+            }
+            video.addEventListener("canplay", attemptAutoplay, { once: true });
+
+            // Global State Variables
+            let showRemainingTime = false;
+            let controlsTimeout = null;
+            let skipAccumulator = 0;
+            let skipTimeout = null;
+            let isScrubbing = false;
+            let pre2xSpeedSetting = 1.0;
+            let is2xSpeedActive = false;
+
+            const FRAME_TIME = 1 / 24;
+
+            // Overlay Notification Engine
+            function showNotification(messageHtml) {
+                statusOverlay.innerHTML = messageHtml;
+                statusOverlay.classList.remove("show");
+                void statusOverlay.offsetWidth;
+                statusOverlay.classList.add("show");
+
+                clearTimeout(statusOverlay.timeout);
+                statusOverlay.timeout = setTimeout(() => {
+                    statusOverlay.classList.remove("show");
+                }, 700);
+            }
+
+            function handleAccumulatedSkip(seconds) {
+                clearTimeout(skipTimeout);
+                if (Math.sign(seconds) != Math.sign(skipAccumulator)) {
+                    skipAccumulator = 0;
+                }
+                skipAccumulator += seconds;
+                if (skipAccumulator > 0) {
+                    showNotification(`+${skipAccumulator}s <span class="material-icons">fast_forward</span>`);
+                } else {
+                    showNotification(`<span class="material-icons">fast_rewind</span> ${skipAccumulator}s`);
+                }
+                skipTimeout = setTimeout(() => { skipAccumulator = 0; }, 600);
+            }
+
+            function togglePlay(silent) {
+                if (video.ended) {
+                    video.currentTime = 0;
+                    video.play();
+                    if (!silent) {
+                        showNotification(`<span class="material-icons">play_arrow</span>`);
+                    }
+                } else if (video.paused) {
+                    video.play();
+                    if (!silent) {
+                        showNotification(`<span class="material-icons">play_arrow</span>`);
+                    }
+                } else {
+                    video.pause();
+                    if (!silent) {
+                        showNotification(`<span class="material-icons">pause</span>`);
+                    }
+                }
+                updatePlayIcon();
+            }
+
+            function updatePlayIcon() {
+                const icon = playPauseBtn.querySelector(".material-icons");
+                const mobileIcon = mobileCenterPlayBtn.querySelector(".material-icons");
+
+                let iconText = "play_arrow";
+                let titleText = "Play (space)";
+
+                if (video.ended && !video.loop) {
+                    iconText = "replay";
+                    titleText = "Replay";
+                } else if (video.paused) {
+                    iconText = "play_arrow";
+                    titleText = "Play (space)";
+                } else {
+                    iconText = "pause";
+                    titleText = "Pause (space)";
+                }
+
+                icon.innerText = iconText;
+                playPauseBtn.title = titleText;
+                mobileIcon.innerText = iconText;
+            }
+
+            video.addEventListener("play", updatePlayIcon);
+            video.addEventListener("pause", updatePlayIcon);
+            video.addEventListener("ended", updatePlayIcon);
+
+            playPauseBtn.addEventListener("click", () => { togglePlay(true); });
+            mobileCenterPlayBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                togglePlay(true);
+            });
+
+            video.addEventListener("click", () => {
+                if (!isMobileMode) togglePlay(false);
+            });
+
+            muteBtn.addEventListener("mouseenter", () => {
+                if (!isMobileMode) volumeWrapper.classList.add("expanded");
+            });
+
+            controlsWrapper.addEventListener("mouseleave", () => {
+                if (!isMobileMode) volumeWrapper.classList.remove("expanded");
+            });
+
+            function updateVolumeUI() {
+                const currentVal = video.muted ? 0 : video.volume;
+                volumeSlider.value = currentVal;
+
+                const percentage = currentVal * 100;
+                volumeSlider.style.setProperty("--track-bg", `linear-gradient(to right, #fff ${percentage}%, rgba(255,255,255,0.2) ${percentage}%)`);
+
+                let icon = "volume_down";
+                if (video.muted || video.volume == 0) {
+                    icon = "volume_off";
+                } else if (video.volume == 1) {
+                    icon = "volume_up";
+                }
+                muteBtn.querySelector(".material-icons").innerText = icon;
+                ctxMute.innerText = (video.muted || video.volume == 0) ? "Unmute" : "Mute";
+            }
+            function toggleMute(silent) {
+                if (video.volume == 0) {
+                    video.muted = false;
+                    video.volume = 1;
+                } else {
+                    video.muted = !video.muted;
+                }
+                updateVolumeUI();
+                if (!silent) {
+                    if (video.muted || video.volume == 0) {
+                        showNotification(`<span class="material-icons">volume_off</span> 0%`);
+                    } else {
+                        showNotification(`<span class="material-icons">volume_up</span> ${Math.round(video.volume * 100)}%`);
+                    }
+                }
+            }
+            function changeVolume(delta) {
+                video.muted = false;
+                let newVol = Math.min(1, Math.max(0, video.volume + delta));
+                video.volume = Math.round(newVol * 100) / 100;
+                updateVolumeUI();
+                if (video.muted || video.volume == 0) {
+                    showNotification(`<span class="material-icons">volume_off</span> ${Math.round(video.volume * 100)}%`);
+                } else {
+                    showNotification(`<span class="material-icons">volume_up</span> ${Math.round(video.volume * 100)}%`);
+                }
+            }
+
+            muteBtn.addEventListener("click", () => { toggleMute(true); });
+            volumeSlider.addEventListener("input", (e) => {
+                video.volume = e.target.value;
+                video.muted = (video.volume == 0);
+                updateVolumeUI();
+            });
+
+            volumeSlider.addEventListener("keydown", (e) => {
+                if (e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowUp" || e.key == "ArrowDown") {
+                    e.preventDefault();
+                }
+            });
+
+            function formatTime(seconds) {
+                const hrs = Math.floor(seconds / 3600);
+                const mins = Math.floor((seconds % 3600) / 60);
+                const secs = Math.floor(seconds % 60);
+                const formattedSecs = secs.toString().padStart(2, '0');
+                if (hrs > 0) {
+                    const formattedMins = mins.toString().padStart(2, '0');
+                    return `${hrs}:${formattedMins}:${formattedSecs}`;
+                } else {
+                    return `${mins}:${formattedSecs}`;
+                }
+            }
+
+            function updateTimeline() {
+                if (!video.duration) return;
+                if (isScrubbing) return;
+
+                const percentage = (video.currentTime / video.duration) * 100;
+                timelineProgress.style.width = `${percentage}%`;
+                timelineHandle.style.left = `${percentage}%`;
+
+                let displayedTime = formatTime(video.currentTime);
+                if (showRemainingTime) {
+                    displayedTime = "-" + formatTime(video.duration - video.currentTime);
+                }
+                timeDisplay.innerText = `${displayedTime} / ${formatTime(video.duration)}`;
+                updatePlayIcon();
+            }
+
+            let renderFrameDebounce;
+            function scrubTimeline(e) {
+                const rect = timelineContainer.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const pos = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+
+                timelineProgress.style.width = `${pos * 100}%`;
+                timelineHandle.style.left = `${pos * 100}%`;
+
+                let targetTime = pos * video.duration;
+                let displayedTime = formatTime(targetTime);
+                if (showRemainingTime) {
+                    displayedTime = "-" + formatTime(video.duration - targetTime);
+                }
+                timeDisplay.innerText = `${displayedTime} / ${formatTime(video.duration)}`;
+
+                cancelAnimationFrame(renderFrameDebounce);
+                renderFrameDebounce = requestAnimationFrame(() => {
+                    video.currentTime = targetTime;
+                });
+            }
+
+            video.addEventListener("timeupdate", updateTimeline);
+            video.addEventListener("loadedmetadata", updateTimeline);
+            timeDisplay.addEventListener("click", () => {
+                showRemainingTime = !showRemainingTime;
+                updateTimeline();
+            });
+
+            timelineContainer.addEventListener("mousedown", (e) => {
+                isScrubbing = true;
+                scrubTimeline(e);
+            });
+            document.addEventListener("mousemove", (e) => { if (isScrubbing) scrubTimeline(e); });
+            document.addEventListener("mouseup", () => { isScrubbing = false; });
+
+            timelineContainer.addEventListener("touchstart", (e) => {
+                isScrubbing = true;
+                scrubTimeline(e);
+            }, { passive: true });
+            document.addEventListener("touchmove", (e) => { if (isScrubbing) scrubTimeline(e); }, { passive: true });
+            document.addEventListener("touchend", () => { isScrubbing = false; });
+
+            function setPlaybackRate(rate, silent) {
+                rate = Math.min(2, Math.max(0.25, rate));
+                video.playbackRate = rate;
+                if (!silent) {
+                    showNotification(`<span class="material-icons">speed</span> ${rate}x`);
+                }
+
+                document.querySelectorAll(".speed-option").forEach(opt => {
+                    if (parseFloat(opt.dataset.speed) == rate) opt.classList.add("active");
+                    else opt.classList.remove("active");
+                });
+            }
+            setPlaybackRate(1.0, true);
+            updateVolumeUI();
+
+            speedMenuBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                speedMenu.classList.toggle("show");
+            });
+
+            document.querySelectorAll(".speed-option").forEach(opt => {
+                opt.addEventListener("click", () => {
+                    setPlaybackRate(parseFloat(opt.dataset.speed), true);
+                    speedMenu.classList.remove("show");
+                });
+            });
+
+            function toggleLoop(silent) {
+                video.loop = !video.loop;
+                loopBtn.classList.toggle("btn-active", video.loop);
+                ctxLoop.innerText = video.loop ? "Disable Loop" : "Enable Loop";
+                if (!silent) {
+                    showNotification(`<span class="material-icons">repeat</span> ${video.loop ? "Loop Enabled" : "Loop Disabled"}`);
+                }
+                updatePlayIcon();
+            }
+            loopBtn.addEventListener("click", () => { toggleLoop(true); });
+
+            async function togglePiP() {
+                if (isFirefox) return;
+                try {
+                    if (document.pictureInPictureElement) {
+                        await document.exitPictureInPicture();
+                    } else {
+                        await video.requestPictureInPicture();
+                    }
+                } catch (err) { console.error(err); }
+            }
+            pipBtn.addEventListener("click", togglePiP);
+
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    videoContainer.requestFullscreen().catch(err => console.error(err));
+                } else {
+                    document.exitFullscreen();
+                }
+                if (!isMobileMode) resetControlsTimer();
+            }
+            fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+            document.addEventListener("fullscreenchange", async () => {
+                let isFS = !!document.fullscreenElement;
+
+                if (isFS) {
+                    document.querySelector("#macOS-pixel").style.display = "block";
+                } else {
+                    document.querySelector("#macOS-pixel").style.display = "none";
+                }
+
+                fullscreenBtn.querySelector(".material-icons").innerText = isFS ? "fullscreen_exit" : "fullscreen";
+                ctxFullscreen.innerText = isFS ? "Exit Fullscreen" : "Fullscreen";
+                if (isMobileMode) {
+                    if (isFS && screen.orientation && typeof screen.orientation.lock === "function") {
+                        controlsRow.style.padding = "0px 30px";
+                        await screen.orientation.lock("landscape-primary");
+                    } else if (!isFS && screen.orientation && typeof screen.orientation.unlock === "function") {
+                        controlsRow.style.padding = "0px 0px";
+                        screen.orientation.unlock();
+                    }
+                }
+            });
+
+            function hideControls() {
+                clearTimeout(controlsTimeout);
+                videoContainer.classList.remove("show-controls");
+            }
+
+            function resetControlsTimer() {
+                if (isMobileMode) return;
+                videoContainer.classList.add("show-controls");
+                clearTimeout(controlsTimeout);
+                controlsTimeout = setTimeout(hideControls, 5000);
+            }
+
+            videoContainer.addEventListener("mousemove", resetControlsTimer);
+            videoContainer.addEventListener("click", resetControlsTimer);
+            videoContainer.addEventListener("mouseleave", () => {
+                if (isMobileMode) return;
+                clearTimeout(controlsTimeout);
+                controlsTimeout = setTimeout(hideControls, 100);
+            });
+
+            videoContainer.addEventListener("contextmenu", (e) => {
+                if (contextMenu.style.display === "flex") {
+                    contextMenu.style.display = "none";
+                    return;
+                }
+
+                e.preventDefault();
+                if (isMobileMode) return;
+
+                let leftPos = e.clientX;
+                let topPos = e.clientY;
+
+                if (leftPos + 220 > window.innerWidth) leftPos = window.innerWidth - 220;
+                if (topPos + 210 > window.innerHeight) topPos = window.innerHeight - 210;
+
+                leftPos = Math.max(0, leftPos);
+                topPos = Math.max(0, topPos);
+
+                contextMenu.style.left = `${leftPos}px`;
+                contextMenu.style.top = `${topPos}px`;
+                contextMenu.style.display = "flex";
+            });
+
+            window.addEventListener("click", (e) => {
+                if (contextMenu.style.display === "flex") {
+                    if (contextMenu.contains(e.target)) {
+                        return;
+                    }
+                    e.preventDefault();
+                    e.stopPropagation();
+                    contextMenu.style.display = "none";
+                }
+            }, true);
+            window.addEventListener("click", (e) => {
+                speedMenu.classList.remove("show");
+            });
+
+            ctxLoop.addEventListener("click", (e) => {
+                toggleLoop(true);
+                contextMenu.style.display = "none";
+            });
+
+            ctxResetSpeed.addEventListener("click", (e) => {
+                setPlaybackRate(1.0, true);
+                contextMenu.style.display = "none";
+            });
+
+            ctxMute.addEventListener("click", (e) => {
+                toggleMute(true);
+                contextMenu.style.display = "none";
+            });
+
+            ctxFullscreen.addEventListener("click", (e) => {
+                toggleFullscreen();
+                contextMenu.style.display = "none";
+            });
+
+            ctxCopyUrl.addEventListener("click", async (e) => {
+                contextMenu.style.display = "none";
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("t", video.currentTime.toFixed(2));
+                    await navigator.clipboard.writeText(url.toString());
+                    showNotification(`<span class="material-icons">link</span> URL Copied with Time!`);
+                } catch (err) {
+                    console.error("Failed to write link data to clipboard", err);
+                    showNotification(`<span class="material-icons">error</span> Copy Failed`);
+                }
+            });
+
+            ctxSaveFrame.addEventListener("click", async (e) => {
+                contextMenu.style.display = "none";
+                const canvas = document.createElement("canvas");
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const jpegDataUrl = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                link.href = jpegDataUrl;
+                link.download = "frame.jpg";
+                link.click();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                const key = e.key.toLowerCase();
+
+                switch (e.key) {
+                    case " ":
+                        e.preventDefault();
+                        togglePlay(false);
+                        break;
+                    case "ArrowUp":
+                        e.preventDefault();
+                        changeVolume(0.05);
+                        break;
+                    case "ArrowDown":
+                        e.preventDefault();
+                        changeVolume(-0.05);
+                        break;
+                    case "ArrowLeft":
+                        e.preventDefault();
+                        video.currentTime = Math.max(0, video.currentTime - 5);
+                        handleAccumulatedSkip(-5);
+                        break;
+                    case "ArrowRight":
+                        e.preventDefault();
+                        video.currentTime = Math.min(video.duration, video.currentTime + 5);
+                        handleAccumulatedSkip(5);
+                        break;
+                    case ",":
+                        if (video.paused) {
+                            video.currentTime = Math.max(0, video.currentTime - FRAME_TIME);
+                            showNotification(`<span class="material-icons">skip_previous</span> Prev Frame`);
+                        }
+                        break;
+                    case ".":
+                        if (video.paused) {
+                            video.currentTime = Math.min(video.duration, video.currentTime + FRAME_TIME);
+                            showNotification(`Next Frame <span class="material-icons">skip_next</span>`);
+                        }
+                        break;
+                    case "<":
+                        setPlaybackRate(video.playbackRate - 0.25, false);
+                        break;
+                    case ">":
+                        setPlaybackRate(video.playbackRate + 0.25, false);
+                        break;
+                    case "Home":
+                        e.preventDefault();
+                        video.currentTime = 0;
+                        showNotification(`<span class="material-icons">first_page</span> Start`);
+                        break;
+                    case "End":
+                        e.preventDefault();
+                        video.currentTime = video.duration || 0;
+                        showNotification(`<span class="material-icons">last_page</span> End`);
+                        break;
+                }
+
+                if (key == "f") {
+                    toggleFullscreen();
+                } else if (key == "i") {
+                    if (!isFirefox) togglePiP();
+                } else if (key == "l") {
+                    toggleLoop(false);
+                } else if (key == "m") {
+                    toggleMute(false);
+                } else if (/^[0-9]$/.test(key)) {
+                    if (video.duration) {
+                        const percentageValue = parseInt(key) * 10;
+                        video.currentTime = (percentageValue / 100) * video.duration;
+                        showNotification(`<span class="material-icons">shortcut</span> ${percentageValue}%`);
+                    }
+                }
+
+                if (!isMobileMode) resetControlsTimer();
+            });
+
+            // Mobile Gestures Engine
+            if (isMobileMode) {
+                let lastTapTime = 0;
+                let lastSkipTime = 0;
+                let tapCount = 0;
+                let touchStartTimeout = null;
+                let longPressDetected = false;
+
+                videoContainer.addEventListener("pointerdown", (e) => {
+                    if (!e.isPrimary) return;
+
+                    if (controlsWrapper.contains(e.target) || contextMenu.contains(e.target) || mobileCenterPlayBtn.contains(e.target)) {
+                        return;
+                    }
+
+                    const currentTime = window.performance.now();
+                    const tapDelay = currentTime - lastTapTime;
+
+                    const rect = videoContainer.getBoundingClientRect();
+                    const touchX = e.clientX - rect.left;
+                    const isRightSide = touchX > (rect.width / 2);
+
+                    if (tapDelay < 400 && lastTapTime !== 0) {
+                        clearTimeout(touchStartTimeout);
+                        longPressDetected = false;
+
+                        tapCount++;
+
+                        if (isRightSide) {
+                            video.currentTime = Math.min(video.duration, video.currentTime + 10);
+                            handleAccumulatedSkip(10);
+                            triggerRipple(rippleRight);
+                        } else {
+                            video.currentTime = Math.max(0, video.currentTime - 10);
+                            handleAccumulatedSkip(-10);
+                            triggerRipple(rippleLeft);
+                        }
+
+                        if (tapCount === 2) {
+                            videoContainer.classList.remove("show-controls");
+                        }
+
+                        lastSkipTime = currentTime;
+                        lastTapTime = currentTime;
+                        return;
+                    }
+
+                    tapCount = 1;
+                    lastTapTime = currentTime;
+
+                    longPressDetected = false;
+                    touchStartTimeout = setTimeout(() => {
+                        videoContainer.classList.remove("show-controls");
+                        longPressDetected = true;
+                        if (!is2xSpeedActive) {
+                            pre2xSpeedSetting = video.playbackRate;
+                            is2xSpeedActive = true;
+                        }
+                        video.playbackRate = 2.0;
+                    }, 500);
+
+                    if (currentTime - lastSkipTime > 250) {
+                        videoContainer.classList.toggle("show-controls");
+                    }
+                }, { passive: false });
+
+                videoContainer.addEventListener("pointerup", (e) => {
+                    if (!e.isPrimary) return;
+
+                    clearTimeout(touchStartTimeout);
+
+                    if (controlsWrapper.contains(e.target) || contextMenu.contains(e.target) || mobileCenterPlayBtn.contains(e.target)) {
+                        return;
+                    }
+
+                    longPressDetected = false;
+                    if (is2xSpeedActive) {
+                        is2xSpeedActive = false;
+                        video.playbackRate = pre2xSpeedSetting;
+                    }
+                }, { passive: false });
+
+                videoContainer.addEventListener("pointercancel", (e) => {
+                    if (!e.isPrimary) return;
+
+                    longPressDetected = false;
+                    if (is2xSpeedActive) {
+                        is2xSpeedActive = false;
+                        video.playbackRate = pre2xSpeedSetting;
+                    }
+                });
+
+                videoContainer.addEventListener("pointerleave", (e) => {
+                    if (!e.isPrimary) return;
+
+                    longPressDetected = false;
+                    if (is2xSpeedActive) {
+                        is2xSpeedActive = false;
+                        video.playbackRate = pre2xSpeedSetting;
+                    }
+                });
+
+                videoContainer.addEventListener("pointerdown", (e) => {
+
+                });
+
+                function triggerRipple(element) {
+                    element.style.opacity = "1";
+                    setTimeout(() => {
+                        element.style.opacity = "0";
+                    }, 300);
+                }
+            }
+
+            const fileInput = document.getElementById("fileInput");
+            video.addEventListener("click", (e) => {
+                if (!video.src) {
+                    fileInput.click();
+                    e.preventDefault();
+                }
+            });
+            fileInput.addEventListener("change", (event) => {
+                const file = event.target.files[0];
+                const fileURL = URL.createObjectURL(file);
+                video.src = fileURL;
+                video.play();
+            });
+
+            /* let userInput = prompt("Enter media stream URL:", "");
+            video.src = userInput;
+            video.play(); */
+
+            /* document.addEventListener('DOMContentLoaded', () => {
+                const streamUrl = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+                if (Hls.isSupported()) {
+                    const hls = new Hls({
+                        capLevelToPlayerSize: true, // Optimizes bandwidth by matching stream quality to player size
+                    });
+    
+                    hls.loadSource(streamUrl);
+                    hls.attachMedia(video);
+    
+                    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                        video.play().catch(err => {
+                            console.log("Autoplay blocked by browser. User interaction required.");
+                        });
+                    });
+    
+                    // Optional: Handle errors smoothly
+                    hls.on(Hls.Events.ERROR, function (event, data) {
+                        if (data.fatal) {
+                            switch (data.type) {
+                                case Hls.ErrorTypes.NETWORK_ERROR:
+                                    console.error("Fatal network error encountered, trying to recover...");
+                                    hls.startLoad();
+                                    break;
+                                case Hls.ErrorTypes.MEDIA_ERROR:
+                                    console.error("Fatal media error encountered, trying to recover...");
+                                    hls.recoverMediaError();
+                                    break;
+                                default:
+                                    console.error("Unrecoverable error. Destroying player.");
+                                    hls.destroy();
+                                    break;
+                            }
+                        }
+                    });
+    
+                    // 2. Fallback for Native HLS support (Safari on macOS / iOS)
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = streamUrl;
+                    video.addEventListener('loadedmetadata', function () {
+                        video.play().catch(err => {
+                            console.log("Autoplay blocked natively.");
+                        });
+                    });
+                } else {
+                    alert("Your browser does not support HLS streaming.");
+                }
+            }); */
+        });
+    </script>
+</head>
+
+<body>
+    <main class="video-container" id="videoContainer">
+
+        <div id="macOS-pixel" style="
     display: none;
-    background-color: red;
+    background-color: black;
     position: absolute;
     top: 0;
     left: 0;
-    width: 10px;
-    height: 10px;
-    opacity: 1;
+    width: 1px;
+    height: 1px;
+    opacity: 0.01;
     pointer-events: none;
     z-index: 2147483647;
 "></div>
 
-    <div class="custom-context-menu" id="customContextMenu">
-        <div class="context-menu-item" id="ctxLoop">Enable Loop</div>
-        <div class="context-menu-item" id="ctxResetSpeed">Reset Speed (1x)</div>
-        <div class="context-menu-item" id="ctxCopyUrl">Copy Video URL at Current Time</div>
-        <div class="context-menu-item" id="ctxMute">Mute</div>
-        <div class="context-menu-item" id="ctxFullscreen">Fullscreen</div>
-    </div>
-
-    <div class="status-overlay" id="statusOverlay"></div>
-
-    <div class="touch-ripple-side" id="rippleLeft"></div>
-    <div class="touch-ripple-side" id="rippleRight"></div>
-
-    <button class="mobile-center-play" id="mobileCenterPlayBtn">
-        <span class="material-icons">play_arrow</span>
-    </button>
-
-    <div id="previewContainer" class="is-hidden">
-        <div id="previewThumbnail"></div>
-        <div id="previewTime">0:00</div>
-    </div>
-
-    <video id="mainVideo" preload="metadata" playsinline></video>
-
-    <div class="video-controls-wrapper" id="controlsWrapper">
-
-        <div class="timeline-container" id="timelineContainer">
-            <div class="timeline-bg">
-                <div class="timeline-progress" id="timelineProgress"></div>
-                <div class="timeline-handle" id="timelineHandle"></div>
-            </div>
+        <div class="custom-context-menu" id="customContextMenu">
+            <div class="context-menu-item" id="ctxLoop">Enable Loop</div>
+            <div class="context-menu-item" id="ctxResetSpeed">Reset Speed (1x)</div>
+            <div class="context-menu-item" id="ctxCopyUrl">Copy Video URL at Current Time</div>
+            <div class="context-menu-item" id="ctxSaveFrame">Download Video Frame</div>
+            <div class="context-menu-item" id="ctxMute">Mute</div>
+            <div class="context-menu-item" id="ctxFullscreen">Fullscreen</div>
         </div>
 
-        <div id="controlsRow" class="controls-row">
-            <div class="controls-left">
-                <button class="control-btn" id="playPauseBtn" title="Play (space)">
-                    <span class="material-icons">play_arrow</span>
-                </button>
+        <div class="status-overlay" id="statusOverlay"></div>
 
-                <div class="volume-container" id="volumeContainer">
-                    <button class="control-btn" id="muteBtn" title="Mute (m)">
-                        <span class="material-icons">volume_up</span>
-                    </button>
-                    <div class="volume-slider-wrapper">
-                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05"
-                            value="1" tabindex="-1">
-                    </div>
-                </div>
+        <div class="touch-ripple-side" id="rippleLeft"></div>
+        <div class="touch-ripple-side" id="rippleRight"></div>
 
-                <div class="time-display" id="timeDisplay" title="Toggle remaining time">0:00 / 0:00</div>
-            </div>
+        <button class="mobile-center-play" id="mobileCenterPlayBtn">
+            <span class="material-icons">play_arrow</span>
+        </button>
 
-            <div class="controls-right">
-                <button class="control-btn" id="pipBtn" title="Picture-in-Picture (i)">
-                    <span class="material-icons">picture_in_picture_alt</span>
-                </button>
-
-                <button class="control-btn" id="loopBtn" title="Toggle Loop (l)">
-                    <span class="material-icons">repeat</span>
-                </button>
-
-                <div class="speed-panel-wrapper">
-                    <button class="control-btn" id="speedMenuBtn" title="Playback Speed">
-                        <span class="material-icons">speed</span>
-                    </button>
-                    <div class="speed-menu" id="speedMenu">
-                        <div class="speed-option" data-speed="2"><span
-                                class="material-icons check-mark">check</span>2.0x</div>
-                        <div class="speed-option" data-speed="1.75"><span
-                                class="material-icons check-mark">check</span>1.75x</div>
-                        <div class="speed-option" data-speed="1.5"><span
-                                class="material-icons check-mark">check</span>1.5x</div>
-                        <div class="speed-option" data-speed="1.25"><span
-                                class="material-icons check-mark">check</span>1.25x</div>
-                        <div class="speed-option" data-speed="1" class="active"><span
-                                class="material-icons check-mark">check</span>Normal</div>
-                        <div class="speed-option" data-speed="0.75"><span
-                                class="material-icons check-mark">check</span>0.75x</div>
-                        <div class="speed-option" data-speed="0.5"><span
-                                class="material-icons check-mark">check</span>0.5x</div>
-                        <div class="speed-option" data-speed="0.25"><span
-                                class="material-icons check-mark">check</span>0.25x</div>
-                    </div>
-                </div>
-
-                <button class="control-btn" id="fullscreenBtn" title="Full Screen (f)">
-                    <span class="material-icons">fullscreen</span>
-                </button>
-            </div>
+        <div id="previewContainer" class="is-hidden">
+            <div id="previewThumbnail"></div>
+            <div id="previewTime">0:00</div>
         </div>
 
-    </div>
-</div>
-
-<script>
-    const video = document.getElementById("mainVideo");
-    const videoSrc = window.location.origin + "/cdn" + window.location.pathname;
-    video.src = videoSrc;
-
-    const container = document.getElementById("videoContainer");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const mobileCenterPlayBtn = document.getElementById("mobileCenterPlayBtn");
-    const muteBtn = document.getElementById("muteBtn");
-    const volumeSlider = document.getElementById("volumeSlider");
-    const volumeWrapper = document.getElementById("volumeContainer");
-    const controlsWrapper = document.getElementById("controlsWrapper");
-    const timeDisplay = document.getElementById("timeDisplay");
-    const pipBtn = document.getElementById("pipBtn");
-    const loopBtn = document.getElementById("loopBtn");
-    const speedMenuBtn = document.getElementById("speedMenuBtn");
-    const speedMenu = document.getElementById("speedMenu");
-    const fullscreenBtn = document.getElementById("fullscreenBtn");
-    const controlsRow = document.getElementById("controlsRow");
-
-    const timelineContainer = document.getElementById("timelineContainer");
-    const timelineProgress = document.getElementById("timelineProgress");
-    const timelineHandle = document.getElementById("timelineHandle");
-
-    const statusOverlay = document.getElementById("statusOverlay");
-    const rippleLeft = document.getElementById("rippleLeft");
-    const rippleRight = document.getElementById("rippleRight");
-
-    // Context menu DOM hooks
-    const contextMenu = document.getElementById("customContextMenu");
-    const ctxLoop = document.getElementById("ctxLoop");
-    const ctxResetSpeed = document.getElementById("ctxResetSpeed");
-    const ctxCopyUrl = document.getElementById("ctxCopyUrl");
-    const ctxMute = document.getElementById("ctxMute");
-    const ctxFullscreen = document.getElementById("ctxFullscreen");
-
-    // --- Hover Scrub Preview Engine ---
-    const previewContainer = document.getElementById("previewContainer");
-    const previewThumbnail = document.getElementById("previewThumbnail");
-    const previewTime = document.getElementById("previewTime");
-
-    // Feature and browser checking
-    const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
-    if (isFirefox) {
-        pipBtn.classList.add("is-hidden");
-    }
-
-    // --- Client Environment Profiler (Mobile Context Engine) ---
-    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    const hasTouchCapability = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    let isMobileMode = isMobileUA && hasTouchCapability;
-    let modeUrlParam = (new URLSearchParams(window.location.search)).get("mode");
-    if (modeUrlParam == "mobile") {
-        isMobileMode = true;
-    } else if (modeUrlParam == "desktop") {
-        isMobileMode = false;
-    }
-
-    if (isMobileMode) {
-        container.classList.add("mobile-mode");
-        console.log("Mobile Mode");
-    } else {
-        console.log("Desktop Mode");
-    }
-
-    // Generate .scrub.jpg URL based on the incoming video source 
-    let scrubImageUrl = "";
-    if (videoSrc) {
-        const baseVideoUrl = videoSrc.split('?')[0];
-        const lastDotIndex = baseVideoUrl.lastIndexOf('.');
-        if (lastDotIndex !== -1) {
-            scrubImageUrl = baseVideoUrl.substring(0, lastDotIndex) + ".scrub.jpg";
-            previewThumbnail.style.backgroundImage = `url('${scrubImageUrl}')`;
-
-            // Force immediate high-priority network prefetch
-            const preloadLink = document.createElement("link");
-            preloadLink.rel = "preload";
-            preloadLink.as = "image";
-            preloadLink.href = scrubImageUrl;
-            document.head.appendChild(preloadLink);
-        }
-    }
-
-    function updatePreview(e) {
-        if (!video.duration || !scrubImageUrl || isMobileMode || true) return; // TODO FIX THIS
-
-        const rect = timelineContainer.getBoundingClientRect();
-        const clientX = e.clientX;
-        const pos = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-
-        // Fixed Position Bug: Calculate dynamic coordinates relative to master video player container borders
-        const containerRect = container.getBoundingClientRect();
-        const relativeLeft = clientX - containerRect.left;
-
-        // Constrain container preview box safely using its dynamic current width
-        const previewRect = previewContainer.getBoundingClientRect();
-        const halfPreviewWidth = previewRect.width / 2;
-        const secureLeft = Math.min(containerRect.width - halfPreviewWidth, Math.max(halfPreviewWidth, relativeLeft));
-
-        previewContainer.style.left = `${secureLeft}px`;
-        previewContainer.classList.remove("is-hidden");
-
-        // Calculate total layout frame index (0 to 99)
-        const totalFrames = 100;
-        let frameIndex = Math.floor(pos * (totalFrames - 1));
-        frameIndex = Math.min(totalFrames - 1, Math.max(0, frameIndex));
-
-        // Determine row and column offsets inside the 10x10 sheet matrix
-        const cols = 10;
-        const frameWidth = 256;
-        const frameHeight = 144;
-        const col = frameIndex % cols;
-        const row = Math.floor(frameIndex / cols);
-
-        // Shift background properties inversely to project correct thumbnail
-        previewThumbnail.style.backgroundPosition = `-${col * frameWidth}px -${row * frameHeight}px`;
-
-        // Sync text preview timestamp
-        const targetTime = pos * video.duration;
-        previewTime.innerText = formatTime(targetTime);
-    }
-
-    // Attach listeners to timeline container track
-    timelineContainer.addEventListener("mousemove", updatePreview);
-    timelineContainer.addEventListener("mouseenter", () => {
-        if (!isMobileMode && scrubImageUrl && false) previewContainer.classList.remove("is-hidden"); // TODO FIX THIS
-    });
-    timelineContainer.addEventListener("mouseleave", () => {
-        previewContainer.classList.add("is-hidden");
-    });
-
-    // Dismiss Context Menu
-    window.addEventListener("blur", () => {
-        contextMenu.style.display = "none";
-        speedMenu.classList.remove("show");
-        if (isMobileMode) {
-            longPressDetected = false;
-            if (is2xSpeedActive) {
-                is2xSpeedActive = false;
-                video.playbackRate = pre2xSpeedSetting;
-            }
-        }
-    });
-
-    // Set time to t if url parameter supplied
-    let time = (new URLSearchParams(window.location.search)).get("t");
-    if (time) {
-        time = parseFloat(time);
-        if (!isNaN(time)) {
-            if (video.readyState >= 1) {
-                video.currentTime = time;
-            } else {
-                video.addEventListener("loadedmetadata", () => {
-                    video.currentTime = time;
-                });
-            }
-        }
-    }
-
-    // Attempt Autoplay
-    async function attemptAutoplay() {
-        try {
-            await video.play();
-        } catch (error) {
-        }
-    }
-    video.addEventListener("canplay", attemptAutoplay, { once: true });
-
-    // Global State Variables
-    let showRemainingTime = false;
-    let controlsTimeout = null;
-    let skipAccumulator = 0;
-    let skipTimeout = null;
-    let isScrubbing = false;
-    let pre2xSpeedSetting = 1.0;
-    let is2xSpeedActive = false;
-
-    const FRAME_TIME = 1 / 24;
-
-    // Overlay Notification Engine
-    function showNotification(messageHtml) {
-        statusOverlay.innerHTML = messageHtml;
-        statusOverlay.classList.remove("show");
-        void statusOverlay.offsetWidth;
-        statusOverlay.classList.add("show");
-
-        clearTimeout(statusOverlay.timeout);
-        statusOverlay.timeout = setTimeout(() => {
-            statusOverlay.classList.remove("show");
-        }, 700);
-    }
-
-    function handleAccumulatedSkip(seconds) {
-        clearTimeout(skipTimeout);
-        if (Math.sign(seconds) != Math.sign(skipAccumulator)) {
-            skipAccumulator = 0;
-        }
-        skipAccumulator += seconds;
-        if (skipAccumulator > 0) {
-            showNotification(`+${skipAccumulator}s <span class="material-icons">fast_forward</span>`);
-        } else {
-            showNotification(`<span class="material-icons">fast_rewind</span> ${skipAccumulator}s`);
-        }
-        skipTimeout = setTimeout(() => { skipAccumulator = 0; }, 600);
-    }
-
-    function togglePlay(silent) {
-        if (video.ended) {
-            video.currentTime = 0;
-            video.play();
-            if (!silent) {
-                showNotification(`<span class="material-icons">play_arrow</span>`);
-            }
-        } else if (video.paused) {
-            video.play();
-            if (!silent) {
-                showNotification(`<span class="material-icons">play_arrow</span>`);
-            }
-        } else {
-            video.pause();
-            if (!silent) {
-                showNotification(`<span class="material-icons">pause</span>`);
-            }
-        }
-        updatePlayIcon();
-    }
-
-    function updatePlayIcon() {
-        const icon = playPauseBtn.querySelector(".material-icons");
-        const mobileIcon = mobileCenterPlayBtn.querySelector(".material-icons");
-
-        let iconText = "play_arrow";
-        let titleText = "Play (space)";
-
-        if (video.ended && !video.loop) {
-            iconText = "replay";
-            titleText = "Replay";
-        } else if (video.paused) {
-            iconText = "play_arrow";
-            titleText = "Play (space)";
-        } else {
-            iconText = "pause";
-            titleText = "Pause (space)";
-        }
-
-        icon.innerText = iconText;
-        playPauseBtn.title = titleText;
-        mobileIcon.innerText = iconText;
-    }
-
-    video.addEventListener("play", updatePlayIcon);
-    video.addEventListener("pause", updatePlayIcon);
-    video.addEventListener("ended", updatePlayIcon);
-
-    playPauseBtn.addEventListener("click", () => { togglePlay(true); });
-    mobileCenterPlayBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        togglePlay(true);
-    });
-
-    video.addEventListener("click", () => {
-        if (!isMobileMode) togglePlay(false);
-    });
-
-    muteBtn.addEventListener("mouseenter", () => {
-        if (!isMobileMode) volumeWrapper.classList.add("expanded");
-    });
-
-    controlsWrapper.addEventListener("mouseleave", () => {
-        if (!isMobileMode) volumeWrapper.classList.remove("expanded");
-    });
-
-    function updateVolumeUI() {
-        const currentVal = video.muted ? 0 : video.volume;
-        volumeSlider.value = currentVal;
-
-        const percentage = currentVal * 100;
-        volumeSlider.style.setProperty("--track-bg", `linear-gradient(to right, #fff ${percentage}%, rgba(255,255,255,0.2) ${percentage}%)`);
-
-        let icon = "volume_down";
-        if (video.muted || video.volume == 0) {
-            icon = "volume_off";
-        } else if (video.volume == 1) {
-            icon = "volume_up";
-        }
-        muteBtn.querySelector(".material-icons").innerText = icon;
-        ctxMute.innerText = (video.muted || video.volume == 0) ? "Unmute" : "Mute";
-    }
-    function toggleMute(silent) {
-        if (video.volume == 0) {
-            video.muted = false;
-            video.volume = 1;
-        } else {
-            video.muted = !video.muted;
-        }
-        updateVolumeUI();
-        if (!silent) {
-            if (video.muted || video.volume == 0) {
-                showNotification(`<span class="material-icons">volume_off</span> 0%`);
-            } else {
-                showNotification(`<span class="material-icons">volume_up</span> ${Math.round(video.volume * 100)}%`);
-            }
-        }
-    }
-    function changeVolume(delta) {
-        video.muted = false;
-        let newVol = Math.min(1, Math.max(0, video.volume + delta));
-        video.volume = Math.round(newVol * 100) / 100;
-        updateVolumeUI();
-        if (video.muted || video.volume == 0) {
-            showNotification(`<span class="material-icons">volume_off</span> ${Math.round(video.volume * 100)}%`);
-        } else {
-            showNotification(`<span class="material-icons">volume_up</span> ${Math.round(video.volume * 100)}%`);
-        }
-    }
-
-    muteBtn.addEventListener("click", () => { toggleMute(true); });
-    volumeSlider.addEventListener("input", (e) => {
-        video.volume = e.target.value;
-        video.muted = (video.volume == 0);
-        updateVolumeUI();
-    });
-
-    volumeSlider.addEventListener("keydown", (e) => {
-        if (e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowUp" || e.key == "ArrowDown") {
-            e.preventDefault();
-        }
-    });
-
-    function formatTime(seconds) {
-        const hrs = Math.floor(seconds / 3600);
-        const mins = Math.floor((seconds % 3600) / 60);
-        const secs = Math.floor(seconds % 60);
-        const formattedSecs = secs.toString().padStart(2, '0');
-        if (hrs > 0) {
-            const formattedMins = mins.toString().padStart(2, '0');
-            return `${hrs}:${formattedMins}:${formattedSecs}`;
-        } else {
-            return `${mins}:${formattedSecs}`;
-        }
-    }
-
-    function updateTimeline() {
-        if (!video.duration) return;
-        if (isScrubbing) return;
-
-        const percentage = (video.currentTime / video.duration) * 100;
-        timelineProgress.style.width = `${percentage}%`;
-        timelineHandle.style.left = `${percentage}%`;
-
-        let displayedTime = formatTime(video.currentTime);
-        if (showRemainingTime) {
-            displayedTime = "-" + formatTime(video.duration - video.currentTime);
-        }
-        timeDisplay.innerText = `${displayedTime} / ${formatTime(video.duration)}`;
-        updatePlayIcon();
-    }
-
-    let renderFrameDebounce;
-    function scrubTimeline(e) {
-        const rect = timelineContainer.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const pos = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-
-        timelineProgress.style.width = `${pos * 100}%`;
-        timelineHandle.style.left = `${pos * 100}%`;
-
-        let targetTime = pos * video.duration;
-        let displayedTime = formatTime(targetTime);
-        if (showRemainingTime) {
-            displayedTime = "-" + formatTime(video.duration - targetTime);
-        }
-        timeDisplay.innerText = `${displayedTime} / ${formatTime(video.duration)}`;
-
-        cancelAnimationFrame(renderFrameDebounce);
-        renderFrameDebounce = requestAnimationFrame(() => {
-            video.currentTime = targetTime;
-        });
-    }
-
-    video.addEventListener("timeupdate", updateTimeline);
-    video.addEventListener("loadedmetadata", updateTimeline);
-    timeDisplay.addEventListener("click", () => {
-        showRemainingTime = !showRemainingTime;
-        updateTimeline();
-    });
-
-    timelineContainer.addEventListener("mousedown", (e) => {
-        isScrubbing = true;
-        scrubTimeline(e);
-    });
-    document.addEventListener("mousemove", (e) => { if (isScrubbing) scrubTimeline(e); });
-    document.addEventListener("mouseup", () => { isScrubbing = false; });
-
-    timelineContainer.addEventListener("touchstart", (e) => {
-        isScrubbing = true;
-        scrubTimeline(e);
-    }, { passive: true });
-    document.addEventListener("touchmove", (e) => { if (isScrubbing) scrubTimeline(e); }, { passive: true });
-    document.addEventListener("touchend", () => { isScrubbing = false; });
-
-    function setPlaybackRate(rate, silent) {
-        rate = Math.min(2, Math.max(0.25, rate));
-        video.playbackRate = rate;
-        if (!silent) {
-            showNotification(`<span class="material-icons">speed</span> ${rate}x`);
-        }
-
-        document.querySelectorAll(".speed-option").forEach(opt => {
-            if (parseFloat(opt.dataset.speed) == rate) opt.classList.add("active");
-            else opt.classList.remove("active");
-        });
-    }
-    setPlaybackRate(1.0, true);
-    updateVolumeUI();
-
-    speedMenuBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        speedMenu.classList.toggle("show");
-    });
-
-    document.querySelectorAll(".speed-option").forEach(opt => {
-        opt.addEventListener("click", () => {
-            setPlaybackRate(parseFloat(opt.dataset.speed), true);
-            speedMenu.classList.remove("show");
-        });
-    });
-
-    function toggleLoop(silent) {
-        video.loop = !video.loop;
-        loopBtn.classList.toggle("btn-active", video.loop);
-        ctxLoop.innerText = video.loop ? "Disable Loop" : "Enable Loop";
-        if (!silent) {
-            showNotification(`<span class="material-icons">repeat</span> ${video.loop ? "Loop Enabled" : "Loop Disabled"}`);
-        }
-        updatePlayIcon();
-    }
-    loopBtn.addEventListener("click", () => { toggleLoop(true); });
-
-    async function togglePiP() {
-        if (isFirefox) return;
-        try {
-            if (document.pictureInPictureElement) {
-                await document.exitPictureInPicture();
-            } else {
-                await video.requestPictureInPicture();
-            }
-        } catch (err) { console.error(err); }
-    }
-    pipBtn.addEventListener("click", togglePiP);
-
-    function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-            container.requestFullscreen().catch(err => console.error(err));
-        } else {
-            document.exitFullscreen();
-        }
-        if (!isMobileMode) resetControlsTimer();
-    }
-    fullscreenBtn.addEventListener("click", toggleFullscreen);
-
-    document.addEventListener("fullscreenchange", async () => {
-        let isFS = !!document.fullscreenElement;
-
-        if (isFS) {
-            document.querySelector("#macOS-pixel").style.display = "block";
-        } else {
-            document.querySelector("#macOS-pixel").style.display = "none";
-        }
-
-        fullscreenBtn.querySelector(".material-icons").innerText = isFS ? "fullscreen_exit" : "fullscreen";
-        ctxFullscreen.innerText = isFS ? "Exit Fullscreen" : "Fullscreen";
-        if (isMobileMode) {
-            if (isFS && screen.orientation && typeof screen.orientation.lock === "function") {
-                controlsRow.style.padding = "0px 30px";
-                await screen.orientation.lock("landscape-primary");
-            } else if (!isFS && screen.orientation && typeof screen.orientation.unlock === "function") {
-                controlsRow.style.padding = "0px 0px";
-                screen.orientation.unlock();
-            }
-        }
-    });
-
-    function hideControls() {
-        clearTimeout(controlsTimeout);
-        container.classList.remove("show-controls");
-    }
-
-    function resetControlsTimer() {
-        if (isMobileMode) return;
-        container.classList.add("show-controls");
-        clearTimeout(controlsTimeout);
-        controlsTimeout = setTimeout(hideControls, 5000);
-    }
-
-    container.addEventListener("mousemove", resetControlsTimer);
-    container.addEventListener("click", resetControlsTimer);
-    container.addEventListener("mouseleave", () => {
-        if (isMobileMode) return;
-        clearTimeout(controlsTimeout);
-        controlsTimeout = setTimeout(hideControls, 100);
-    });
-
-    container.addEventListener("contextmenu", (e) => {
-        if (contextMenu.style.display === "flex") {
-            contextMenu.style.display = "none";
-            return;
-        }
-
-        e.preventDefault();
-        if (isMobileMode) return;
-
-        let leftPos = e.clientX;
-        let topPos = e.clientY;
-
-        if (leftPos + 220 > window.innerWidth) leftPos = window.innerWidth - 220;
-        if (topPos + 210 > window.innerHeight) topPos = window.innerHeight - 210;
-
-        leftPos = Math.max(0, leftPos);
-        topPos = Math.max(0, topPos);
-
-        contextMenu.style.left = `${leftPos}px`;
-        contextMenu.style.top = `${topPos}px`;
-        contextMenu.style.display = "flex";
-    });
-
-    window.addEventListener("click", (e) => {
-        if (contextMenu.style.display === "flex") {
-            if (contextMenu.contains(e.target)) {
-                return;
-            }
-            e.preventDefault();
-            e.stopPropagation();
-            contextMenu.style.display = "none";
-        }
-    }, true);
-    window.addEventListener("click", (e) => {
-        speedMenu.classList.remove("show");
-    });
-
-    ctxLoop.addEventListener("click", (e) => {
-        toggleLoop(true);
-        contextMenu.style.display = "none";
-    });
-
-    ctxResetSpeed.addEventListener("click", (e) => {
-        setPlaybackRate(1.0, true);
-        contextMenu.style.display = "none";
-    });
-
-    ctxMute.addEventListener("click", (e) => {
-        toggleMute(true);
-        contextMenu.style.display = "none";
-    });
-
-    ctxFullscreen.addEventListener("click", (e) => {
-        toggleFullscreen();
-        contextMenu.style.display = "none";
-    });
-
-    ctxCopyUrl.addEventListener("click", async (e) => {
-        contextMenu.style.display = "none";
-        try {
-            const url = new URL(window.location.href);
-            url.searchParams.set("t", video.currentTime.toFixed(2));
-            await navigator.clipboard.writeText(url.toString());
-            showNotification(`<span class="material-icons">link</span> URL Copied with Time!`);
-        } catch (err) {
-            console.error("Failed to write link data to clipboard", err);
-            showNotification(`<span class="material-icons">error</span> Copy Failed`);
-        }
-    });
-
-    document.addEventListener("keydown", (e) => {
-        const key = e.key.toLowerCase();
-
-        switch (e.key) {
-            case " ":
-                e.preventDefault();
-                togglePlay(false);
-                break;
-            case "ArrowUp":
-                e.preventDefault();
-                changeVolume(0.05);
-                break;
-            case "ArrowDown":
-                e.preventDefault();
-                changeVolume(-0.05);
-                break;
-            case "ArrowLeft":
-                e.preventDefault();
-                video.currentTime = Math.max(0, video.currentTime - 5);
-                handleAccumulatedSkip(-5);
-                break;
-            case "ArrowRight":
-                e.preventDefault();
-                video.currentTime = Math.min(video.duration, video.currentTime + 5);
-                handleAccumulatedSkip(5);
-                break;
-            case ",":
-                if (video.paused) {
-                    video.currentTime = Math.max(0, video.currentTime - FRAME_TIME);
-                    showNotification(`<span class="material-icons">skip_previous</span> Prev Frame`);
-                }
-                break;
-            case ".":
-                if (video.paused) {
-                    video.currentTime = Math.min(video.duration, video.currentTime + FRAME_TIME);
-                    showNotification(`Next Frame <span class="material-icons">skip_next</span>`);
-                }
-                break;
-            case "<":
-                setPlaybackRate(video.playbackRate - 0.25, false);
-                break;
-            case ">":
-                setPlaybackRate(video.playbackRate + 0.25, false);
-                break;
-            case "Home":
-                e.preventDefault();
-                video.currentTime = 0;
-                showNotification(`<span class="material-icons">first_page</span> Start`);
-                break;
-            case "End":
-                e.preventDefault();
-                video.currentTime = video.duration || 0;
-                showNotification(`<span class="material-icons">last_page</span> End`);
-                break;
-        }
-
-        if (key == "f") {
-            toggleFullscreen();
-        } else if (key == "i") {
-            if (!isFirefox) togglePiP();
-        } else if (key == "l") {
-            toggleLoop(false);
-        } else if (key == "m") {
-            toggleMute(false);
-        } else if (/^[0-9]$/.test(key)) {
-            if (video.duration) {
-                const percentageValue = parseInt(key) * 10;
-                video.currentTime = (percentageValue / 100) * video.duration;
-                showNotification(`<span class="material-icons">shortcut</span> ${percentageValue}%`);
-            }
-        }
-
-        if (!isMobileMode) resetControlsTimer();
-    });
-
-    // Mobile Gestures Engine
-    if (isMobileMode) {
-        let lastTapTime = 0;
-        let lastSkipTime = 0;
-        let tapCount = 0;
-        let touchStartTimeout = null;
-        let longPressDetected = false;
-
-        container.addEventListener("pointerdown", (e) => {
-            if (!e.isPrimary) return;
-
-            if (controlsWrapper.contains(e.target) || contextMenu.contains(e.target) || mobileCenterPlayBtn.contains(e.target)) {
-                return;
-            }
-
-            const currentTime = window.performance.now();
-            const tapDelay = currentTime - lastTapTime;
-
-            const rect = container.getBoundingClientRect();
-            const touchX = e.clientX - rect.left;
-            const isRightSide = touchX > (rect.width / 2);
-
-            if (tapDelay < 400 && lastTapTime !== 0) {
-                clearTimeout(touchStartTimeout);
-                longPressDetected = false;
-
-                tapCount++;
-
-                if (isRightSide) {
-                    video.currentTime = Math.min(video.duration, video.currentTime + 10);
-                    handleAccumulatedSkip(10);
-                    triggerRipple(rippleRight);
-                } else {
-                    video.currentTime = Math.max(0, video.currentTime - 10);
-                    handleAccumulatedSkip(-10);
-                    triggerRipple(rippleLeft);
-                }
-
-                if (tapCount === 2) {
-                    container.classList.remove("show-controls");
-                }
-
-                lastSkipTime = currentTime;
-                lastTapTime = currentTime;
-                return;
-            }
-
-            tapCount = 1;
-            lastTapTime = currentTime;
-
-            longPressDetected = false;
-            touchStartTimeout = setTimeout(() => {
-                container.classList.remove("show-controls");
-                longPressDetected = true;
-                if (!is2xSpeedActive) {
-                    pre2xSpeedSetting = video.playbackRate;
-                    is2xSpeedActive = true;
-                }
-                video.playbackRate = 2.0;
-            }, 500);
-
-            if (currentTime - lastSkipTime > 250) {
-                container.classList.toggle("show-controls");
-            }
-        }, { passive: false });
-
-        container.addEventListener("pointerup", (e) => {
-            if (!e.isPrimary) return;
-
-            clearTimeout(touchStartTimeout);
-
-            if (controlsWrapper.contains(e.target) || contextMenu.contains(e.target) || mobileCenterPlayBtn.contains(e.target)) {
-                return;
-            }
-
-            longPressDetected = false;
-            if (is2xSpeedActive) {
-                is2xSpeedActive = false;
-                video.playbackRate = pre2xSpeedSetting;
-            }
-        }, { passive: false });
-
-        container.addEventListener("pointercancel", (e) => {
-            if (!e.isPrimary) return;
-
-            longPressDetected = false;
-            if (is2xSpeedActive) {
-                is2xSpeedActive = false;
-                video.playbackRate = pre2xSpeedSetting;
-            }
-        });
-
-        container.addEventListener("pointerleave", (e) => {
-            if (!e.isPrimary) return;
-
-            longPressDetected = false;
-            if (is2xSpeedActive) {
-                is2xSpeedActive = false;
-                video.playbackRate = pre2xSpeedSetting;
-            }
-        });
-
-        container.addEventListener("pointerdown", (e) => {
-
-        });
-
-        function triggerRipple(element) {
-            element.style.opacity = "1";
-            setTimeout(() => {
-                element.style.opacity = "0";
-            }, 300);
-        }
-    }
-</script>
-</main>
-<!--# include file="/.footer.html" -->
+        <video id="mainVideo" preload="metadata" playsinline></video>
+        <input type="file" id="fileInput" accept="video/*" style="display: none;">
+
+        <div class="video-controls-wrapper" id="controlsWrapper">
+
+            <div class="timeline-container" id="timelineContainer">
+                <div class="timeline-bg">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                    <div class="timeline-handle" id="timelineHandle"></div>
+                </div>
+            </div>
+
+            <div id="controlsRow" class="controls-row">
+                <div class="controls-left">
+                    <button class="control-btn" id="playPauseBtn" title="Play (space)">
+                        <span class="material-icons">play_arrow</span>
+                    </button>
+
+                    <div class="volume-container" id="volumeContainer">
+                        <button class="control-btn" id="muteBtn" title="Mute (m)">
+                            <span class="material-icons">volume_up</span>
+                        </button>
+                        <div class="volume-slider-wrapper">
+                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05"
+                                value="1" tabindex="-1">
+                        </div>
+                    </div>
+
+                    <div class="time-display" id="timeDisplay" title="Toggle remaining time">0:00 / 0:00</div>
+                </div>
+
+                <div class="controls-right">
+                    <button class="control-btn" id="pipBtn" title="Picture-in-Picture (i)">
+                        <span class="material-icons">picture_in_picture_alt</span>
+                    </button>
+
+                    <button class="control-btn" id="loopBtn" title="Toggle Loop (l)">
+                        <span class="material-icons">repeat</span>
+                    </button>
+
+                    <div class="speed-panel-wrapper">
+                        <button class="control-btn" id="speedMenuBtn" title="Playback Speed">
+                            <span class="material-icons">speed</span>
+                        </button>
+                        <div class="speed-menu" id="speedMenu">
+                            <div class="speed-option" data-speed="2"><span
+                                    class="material-icons check-mark">check</span>2.0x</div>
+                            <div class="speed-option" data-speed="1.75"><span
+                                    class="material-icons check-mark">check</span>1.75x</div>
+                            <div class="speed-option" data-speed="1.5"><span
+                                    class="material-icons check-mark">check</span>1.5x</div>
+                            <div class="speed-option" data-speed="1.25"><span
+                                    class="material-icons check-mark">check</span>1.25x</div>
+                            <div class="speed-option" data-speed="1" class="active"><span
+                                    class="material-icons check-mark">check</span>Normal</div>
+                            <div class="speed-option" data-speed="0.75"><span
+                                    class="material-icons check-mark">check</span>0.75x</div>
+                            <div class="speed-option" data-speed="0.5"><span
+                                    class="material-icons check-mark">check</span>0.5x</div>
+                            <div class="speed-option" data-speed="0.25"><span
+                                    class="material-icons check-mark">check</span>0.25x</div>
+                        </div>
+                    </div>
+
+                    <button class="control-btn" id="fullscreenBtn" title="Full Screen (f)">
+                        <span class="material-icons">fullscreen</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
