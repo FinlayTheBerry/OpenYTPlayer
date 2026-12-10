@@ -897,19 +897,26 @@
                 updateTimeline();
             });
 
+            function WindowAddEventListener(eventName, eventFunction) {
+                window.addEventListener(eventName, eventFunction);
+                if (window.parent && window.parent !== window) {
+                    window.parent.addEventListener(eventName, eventFunction);
+                }
+            }
+
             timelineContainer.addEventListener("mousedown", (e) => {
                 isScrubbing = true;
                 scrubTimeline(e);
             });
-            document.addEventListener("mousemove", (e) => { if (isScrubbing) scrubTimeline(e); });
-            document.addEventListener("mouseup", () => { isScrubbing = false; });
+            WindowAddEventListener("mousemove", (e) => { if (isScrubbing) scrubTimeline(e); });
+            WindowAddEventListener("mouseup", () => { isScrubbing = false; });
 
             timelineContainer.addEventListener("touchstart", (e) => {
                 isScrubbing = true;
                 scrubTimeline(e);
             }, { passive: true });
-            document.addEventListener("touchmove", (e) => { if (isScrubbing) scrubTimeline(e); }, { passive: true });
-            document.addEventListener("touchend", () => { isScrubbing = false; });
+            WindowAddEventListener("touchmove", (e) => { if (isScrubbing) scrubTimeline(e); }, { passive: true });
+            WindowAddEventListener("touchend", () => { isScrubbing = false; });
 
             function setPlaybackRate(rate, silent) {
                 rate = Math.min(2, Math.max(0.25, rate));
@@ -1036,7 +1043,7 @@
                 contextMenu.style.display = "flex";
             });
 
-            window.addEventListener("click", (e) => {
+            WindowAddEventListener("click", (e) => {
                 if (contextMenu.style.display === "flex") {
                     if (contextMenu.contains(e.target)) {
                         return;
@@ -1046,7 +1053,7 @@
                     contextMenu.style.display = "none";
                 }
             }, true);
-            window.addEventListener("click", (e) => {
+            WindowAddEventListener("click", (e) => {
                 speedMenu.classList.remove("show");
             });
 
@@ -1097,7 +1104,7 @@
                 link.click();
             });
 
-            document.addEventListener("keydown", (e) => {
+            WindowAddEventListener("keydown", (e) => {
                 const key = e.key.toLowerCase();
 
                 switch (e.key) {
